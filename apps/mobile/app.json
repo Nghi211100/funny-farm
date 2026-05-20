@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "Funny Farm",
+    "slug": "funny-farm",
+    "version": "1.0.0",
+    "orientation": "landscape",
+    "icon": "./assets/icon.png",
+    "scheme": "funnyfarm",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FFF5E8"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.funnyfarm.game"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#FFF5E8"
+      },
+      "package": "com.funnyfarm.game"
+    },
+    "plugins": ["expo-router"],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "REPLACE_WITH_EAS_PROJECT_ID"
+      },
+      "apiUrl": "http://localhost:3001/api/v1",
+      "socketUrl": "http://localhost:3001/game"
+    }
+  }
+}

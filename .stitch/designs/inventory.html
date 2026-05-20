@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>Funny Farm - Inventory</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&amp;family=Rubik:ital,wght@0,300..900;1,300..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#353027",
+                        "on-tertiary-fixed-variant": "#154d5f",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-container": "#074457",
+                        "on-primary-container": "#752305",
+                        "primary-fixed-dim": "#ffb59e",
+                        "surface-container": "#f6ece0",
+                        "on-tertiary-fixed": "#001f29",
+                        "on-secondary-container": "#4e6952",
+                        "tertiary-fixed-dim": "#9ccee4",
+                        "background": "#fff8f2",
+                        "inverse-on-surface": "#f9efe2",
+                        "surface-dim": "#e2d9cc",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#cceacd",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed-variant": "#334d37",
+                        "tertiary-fixed": "#bbe9ff",
+                        "primary": "#9f4122",
+                        "inverse-primary": "#ffb59e",
+                        "on-primary-fixed": "#3a0b00",
+                        "primary-container": "#ff8a65",
+                        "outline": "#89726b",
+                        "surface-container-low": "#fcf2e5",
+                        "surface-bright": "#fff8f2",
+                        "outline-variant": "#ddc0b8",
+                        "on-background": "#1f1b13",
+                        "secondary": "#4a654e",
+                        "on-surface-variant": "#56423c",
+                        "surface-tint": "#9f4122",
+                        "surface-container-highest": "#ebe1d4",
+                        "secondary-fixed-dim": "#b1ceb2",
+                        "on-secondary-fixed": "#07200e",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#ebe1d4",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#f0e7da",
+                        "secondary-container": "#c9e7ca",
+                        "tertiary-container": "#80b1c7",
+                        "on-primary-fixed-variant": "#7f2a0d",
+                        "surface": "#fff8f2",
+                        "tertiary": "#326578",
+                        "on-surface": "#1f1b13",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#ffdbd0",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "game": "20px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "xl": "80px",
+                        "margin-desktop": "32px",
+                        "lg": "48px",
+                        "base": "8px",
+                        "sm": "12px",
+                        "md": "24px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Nunito Sans"],
+                        "headline-xl": ["Rubik"],
+                        "headline-lg": ["Rubik"],
+                        "caption": ["Nunito Sans"],
+                        "body-lg": ["Nunito Sans"],
+                        "headline-md": ["Rubik"],
+                        "headline-lg-mobile": ["Rubik"],
+                        "body-md": ["Nunito Sans"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "headline-xl": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "caption": ["12px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Force Landscape dimensions for preview */
+        body {
+            width: 844px;
+            height: 390px;
+            margin: 0 auto;
+            overflow: hidden;
+            background-image: radial-gradient(#ebe1d4 1px, transparent 1px);
+            background-size: 20px 20px;
+            position: relative;
+        }
+
+        .game-panel {
+            border: 2px solid rgba(86, 66, 60, 0.1);
+            background-color: var(--color-surface-container-lowest);
+        }
+
+        .game-button {
+            border-bottom: 4px solid var(--color-on-primary-fixed-variant);
+            transition: all 0.1s;
+        }
+        
+        .game-button:active {
+            border-bottom-width: 0px;
+            transform: translateY(4px);
+            margin-bottom: 4px;
+        }
+
+        .inventory-slot {
+            transition: all 0.2s;
+        }
+        
+        .inventory-slot:hover {
+            transform: scale(1.05) rotate(1deg);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-outline-variant);
+            border-radius: 4px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md flex antialiased">
+<!-- NavigationDrawer (Left side fixed) -->
+<nav class="bg-surface-container dark:bg-surface-container-high h-screen w-20 fixed left-0 top-0 flex flex-col items-center py-md border-r-2 border-outline-variant z-50 flex-shrink-0">
+<div class="flex flex-col gap-md items-center h-full pt-4">
+<a class="text-on-surface-variant p-2 hover:bg-surface-container-highest rounded-xl transition-all flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-[28px] group-hover:scale-110 transition-transform" data-icon="home">home</span>
+<span class="font-label-md text-[10px] uppercase">Home</span>
+</a>
+<a class="text-on-surface-variant p-2 hover:bg-surface-container-highest rounded-xl transition-all flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-[28px] group-hover:scale-110 transition-transform" data-icon="storefront">storefront</span>
+<span class="font-label-md text-[10px] uppercase">Market</span>
+</a>
+<!-- Active Navigation -->
+<a class="bg-primary-container text-on-primary-container rounded-xl border-b-4 border-primary p-2 flex flex-col items-center gap-1 scale-90 duration-150 relative" href="#">
+<span class="material-symbols-outlined text-[28px]" data-icon="inventory_2" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="font-label-md text-[10px] uppercase">Inventory</span>
+<!-- Notification Pip -->
+<span class="absolute -top-1 -right-1 w-3 h-3 bg-error rounded-full border-2 border-surface-container"></span>
+</a>
+<a class="text-on-surface-variant p-2 hover:bg-surface-container-highest rounded-xl transition-all flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-[28px] group-hover:scale-110 transition-transform" data-icon="assignment">assignment</span>
+<span class="font-label-md text-[10px] uppercase">Quests</span>
+</a>
+<a class="text-on-surface-variant p-2 hover:bg-surface-container-highest rounded-xl transition-all flex flex-col items-center gap-1 group mt-auto mb-4" href="#">
+<span class="material-symbols-outlined text-[28px] group-hover:scale-110 transition-transform" data-icon="group">group</span>
+<span class="font-label-md text-[10px] uppercase">Social</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area (Offset by Nav Drawer) -->
+<div class="ml-20 flex-1 flex flex-col h-full overflow-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface-container-low dark:bg-surface-container-lowest w-full top-0 sticky border-b-2 border-outline-variant dark:border-outline flex justify-between items-center px-gutter py-2 flex-shrink-0 z-40 h-[56px]">
+<div class="flex items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-secondary-container border-2 border-secondary overflow-hidden shadow-sm">
+<img alt="Farmer Profile" class="w-full h-full object-cover" data-alt="A wholesome, stylized digital painting of a cheerful cartoon farmer with a straw hat and rosy cheeks, painted in soft pastel colors like cream, mint, and coral. The portrait is framed tightly on the face against a light blue sky background, creating a bright, optimistic light-mode aesthetic suitable for a casual mobile farming game profile picture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJ0q_Gfn7ZYeGZVFZVjRFwxLdvpL44XR0CHQicvH_wWaeHIoy0prujZZPRmM2BOuYeCvPpJfrfkHdXReH69Re8x38uI0GQqwZ0pHmUXIoB_4rj52cgQXtBc9q1sofXg4216NNkLy5yZ74tWKPs9cmMtVhz4RcM_VyzfM_Mk42XTo2AvxyzMDVYSrpDIar3NS6ICm1eo_TKdUT2wblTegxKwT91d6Ts_EZDf3Ujh6wVXc5cP9D1qWKozHtYB8cJPvMwCRRXvEpnr25y"/>
+</div>
+<h1 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim m-0 leading-none pt-1">Funny Farm</h1>
+</div>
+<!-- Resource Strip -->
+<div class="flex items-center gap-3 bg-surface-container-highest rounded-full px-4 py-1.5 border-2 border-outline-variant shadow-sm">
+<div class="flex items-center gap-1 text-on-surface-variant font-label-md text-label-md">
+<span class="text-[18px]">🪙</span>
+<span>1,250</span>
+</div>
+<div class="w-px h-4 bg-outline-variant"></div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-md text-label-md">
+<span class="text-[18px]">💎</span>
+<span>450</span>
+</div>
+<div class="w-px h-4 bg-outline-variant"></div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-md text-label-md">
+<span class="text-[18px]">⚡</span>
+<span>85</span>
+</div>
+</div>
+</header>
+<!-- Master-Detail Content (Landscape Layout) -->
+<main class="flex-1 flex p-3 gap-3 overflow-hidden h-[calc(390px-56px)]">
+<!-- Left Side: Categorized Item List (~35%) -->
+<aside class="w-[35%] flex flex-col gap-2 h-full">
+<!-- Category Tabs -->
+<div class="flex gap-2 p-1 bg-surface-container-high rounded-full flex-shrink-0">
+<button class="flex-1 bg-surface-container-lowest text-on-surface font-label-md text-[12px] py-1.5 rounded-full shadow-sm">Seeds</button>
+<button class="flex-1 text-on-surface-variant font-label-md text-[12px] py-1.5 rounded-full hover:bg-surface-variant transition-colors">Crops</button>
+<button class="flex-1 text-on-surface-variant font-label-md text-[12px] py-1.5 rounded-full hover:bg-surface-variant transition-colors">Tools</button>
+</div>
+<!-- Scrollable Grid -->
+<div class="flex-1 game-panel rounded-game p-3 overflow-y-auto">
+<div class="grid grid-cols-3 gap-2">
+<!-- Selected Slot -->
+<div class="inventory-slot aspect-square bg-primary-fixed border-2 border-primary rounded-xl relative flex flex-col items-center justify-center cursor-pointer shadow-[inset_0_2px_4px_rgba(255,255,255,0.5)]">
+<span class="text-2xl drop-shadow-sm mb-1">🥕</span>
+<span class="absolute bottom-1 right-1 font-label-md text-[10px] bg-surface-container-lowest px-1 rounded-sm border border-outline-variant text-on-surface">24</span>
+</div>
+<!-- Unselected Slots -->
+<div class="inventory-slot aspect-square bg-secondary-container border-2 border-secondary-fixed-dim rounded-xl relative flex flex-col items-center justify-center cursor-pointer">
+<span class="text-2xl opacity-80 mb-1">🌽</span>
+<span class="absolute bottom-1 right-1 font-label-md text-[10px] bg-surface-container-lowest px-1 rounded-sm border border-outline-variant text-on-surface">12</span>
+</div>
+<div class="inventory-slot aspect-square bg-secondary-container border-2 border-secondary-fixed-dim rounded-xl relative flex flex-col items-center justify-center cursor-pointer">
+<span class="text-2xl opacity-80 mb-1">🍅</span>
+<span class="absolute bottom-1 right-1 font-label-md text-[10px] bg-surface-container-lowest px-1 rounded-sm border border-outline-variant text-on-surface">8</span>
+</div>
+<div class="inventory-slot aspect-square bg-secondary-container border-2 border-secondary-fixed-dim rounded-xl relative flex flex-col items-center justify-center cursor-pointer">
+<span class="text-2xl opacity-80 mb-1">🥔</span>
+<span class="absolute bottom-1 right-1 font-label-md text-[10px] bg-surface-container-lowest px-1 rounded-sm border border-outline-variant text-on-surface">45</span>
+</div>
+<!-- Empty Slots -->
+<div class="inventory-slot aspect-square bg-surface-container-low border-2 border-dashed border-outline-variant rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-outline-variant opacity-50" data-icon="add">add</span>
+</div>
+<div class="inventory-slot aspect-square bg-surface-container-low border-2 border-dashed border-outline-variant rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-outline-variant opacity-50" data-icon="add">add</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Right Side: Selected Item Detail (~65%) -->
+<section class="w-[65%] h-full game-panel rounded-game p-4 relative flex items-center gap-4 bg-gradient-to-br from-surface-container-lowest to-surface-container-low">
+<!-- Large Item Visual -->
+<div class="w-32 h-32 bg-secondary-container rounded-[32px] border-4 border-secondary-fixed flex items-center justify-center shadow-inner relative transform -rotate-2 flex-shrink-0">
+<span class="text-7xl drop-shadow-md">🥕</span>
+<!-- Decorative sparkle -->
+<span class="material-symbols-outlined absolute -top-2 -right-2 text-primary" data-icon="temp_preferences_custom">temp_preferences_custom</span>
+</div>
+<!-- Item Details & Actions -->
+<div class="flex-1 flex flex-col h-full justify-between py-2">
+<div>
+<div class="flex justify-between items-start mb-1">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface m-0 text-[#4e342e]">Carrot Seed</h2>
+<span class="bg-primary-fixed text-primary font-label-md px-2 py-1 rounded-full border border-primary-fixed-dim text-xs">x24 Owned</span>
+</div>
+<!-- Tags -->
+<div class="flex gap-2 mb-3">
+<span class="inline-flex items-center gap-1 bg-secondary-fixed text-on-secondary-fixed-variant font-label-md text-[10px] px-2 py-0.5 rounded-full uppercase tracking-wider">
+<span class="material-symbols-outlined text-[12px]" data-icon="eco">eco</span>
+                                Crop
+                            </span>
+<span class="inline-flex items-center gap-1 bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-md text-[10px] px-2 py-0.5 rounded-full uppercase tracking-wider">
+<span class="material-symbols-outlined text-[12px]" data-icon="timer">timer</span>
+                                5m
+                            </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-snug">
+                            Plant in tilled soil. Grows into a crunchy, sweet carrot in 5 minutes. Bunnies love them!
+                        </p>
+</div>
+<!-- Action Area -->
+<div class="flex items-end justify-between mt-auto">
+<div class="flex gap-2">
+<button class="w-10 h-10 bg-surface-container border-2 border-outline-variant rounded-xl flex items-center justify-center text-on-surface-variant hover:bg-surface-variant transition-colors shadow-sm">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+<button class="w-10 h-10 bg-surface-container border-2 border-outline-variant rounded-xl flex items-center justify-center text-on-surface-variant hover:bg-surface-variant transition-colors shadow-sm">
+<span class="material-symbols-outlined" data-icon="sell">sell</span>
+</button>
+</div>
+<button class="game-button bg-primary text-on-primary font-headline-md text-[20px] px-8 py-2 rounded-xl flex items-center gap-2 shadow-md hover:bg-surface-tint">
+<span class="material-symbols-outlined" data-icon="agriculture" style="font-variation-settings: 'FILL' 1;">agriculture</span>
+                            Plant Now
+                        </button>
+</div>
+</div>
+</section>
+</main>
+</div>
+</body></html>

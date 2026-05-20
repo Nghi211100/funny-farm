@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Funny Farm - Gameplay</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700&amp;family=Rubik:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-container": "#ff8a65",
+                      "background": "#fff8f2",
+                      "tertiary-fixed": "#bbe9ff",
+                      "surface-container": "#f6ece0",
+                      "on-primary-fixed": "#3a0b00",
+                      "error": "#ba1a1a",
+                      "on-primary-fixed-variant": "#7f2a0d",
+                      "on-tertiary-container": "#074457",
+                      "secondary-container": "#c9e7ca",
+                      "on-tertiary-fixed-variant": "#154d5f",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary-container": "#80b1c7",
+                      "surface-container-low": "#fcf2e5",
+                      "on-surface": "#1f1b13",
+                      "secondary-fixed": "#cceacd",
+                      "primary-fixed": "#ffdbd0",
+                      "outline-variant": "#ddc0b8",
+                      "on-surface-variant": "#56423c",
+                      "error-container": "#ffdad6",
+                      "tertiary": "#326578",
+                      "surface-container-highest": "#ebe1d4",
+                      "on-primary-container": "#752305",
+                      "on-primary": "#ffffff",
+                      "inverse-on-surface": "#f9efe2",
+                      "surface-dim": "#e2d9cc",
+                      "surface-variant": "#ebe1d4",
+                      "primary-fixed-dim": "#ffb59e",
+                      "inverse-surface": "#353027",
+                      "surface": "#fff8f2",
+                      "on-secondary": "#ffffff",
+                      "inverse-primary": "#ffb59e",
+                      "outline": "#89726b",
+                      "tertiary-fixed-dim": "#9ccee4",
+                      "surface-container-high": "#f0e7da",
+                      "on-secondary-container": "#4e6952",
+                      "on-tertiary": "#ffffff",
+                      "surface-tint": "#9f4122",
+                      "secondary-fixed-dim": "#b1ceb2",
+                      "secondary": "#4a654e",
+                      "on-tertiary-fixed": "#001f29",
+                      "on-secondary-fixed": "#07200e",
+                      "surface-bright": "#fff8f2",
+                      "on-error-container": "#93000a",
+                      "on-error": "#ffffff",
+                      "on-background": "#1f1b13",
+                      "primary": "#9f4122",
+                      "on-secondary-fixed-variant": "#334d37"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "32px",
+                      "base": "8px",
+                      "gutter": "16px",
+                      "xs": "4px",
+                      "margin-mobile": "16px",
+                      "lg": "48px",
+                      "xl": "80px",
+                      "sm": "12px",
+                      "md": "24px"
+              },
+              "fontFamily": {
+                      "label-md": [
+                              "Nunito Sans"
+                      ],
+                      "body-md": [
+                              "Nunito Sans"
+                      ],
+                      "caption": [
+                              "Nunito Sans"
+                      ],
+                      "headline-md": [
+                              "Rubik"
+                      ],
+                      "headline-lg": [
+                              "Rubik"
+                      ],
+                      "body-lg": [
+                              "Nunito Sans"
+                      ],
+                      "headline-lg-mobile": [
+                              "Rubik"
+                      ],
+                      "headline-xl": [
+                              "Rubik"
+                      ]
+              },
+              "fontSize": {
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "caption": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-xl": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body {
+            /* Force landscape mobile aspect ratio for preview if needed, but handled mostly by tailwind full screen */
+            margin: 0;
+            overflow: hidden;
+            background-color: #fff8f2;
+            background-image: 
+                radial-gradient(circle at 50% 120%, #c9e7ca 0%, #c9e7ca 40%, transparent 41%),
+                radial-gradient(circle at 20% 110%, #b1ceb2 0%, #b1ceb2 30%, transparent 31%),
+                radial-gradient(circle at 80% 110%, #b1ceb2 0%, #b1ceb2 30%, transparent 31%);
+            background-size: 100% 100%;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="w-screen h-screen flex relative font-body-md text-on-surface select-none">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-40 flex justify-between items-center px-margin-mobile py-xs bg-surface-container border-b-4 border-primary-container shadow-sm h-16">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center border-2 border-primary-fixed-dim overflow-hidden">
+<img alt="Player Avatar" class="w-full h-full object-cover" data-alt="A small, stylized portrait of a cute cartoon farmer character with a straw hat and rosy cheeks, smiling warmly. The style is 2D vector art, clean lines, flat colors, in a wholesome, vibrant aesthetic suitable for a farm simulation game profile picture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdamup3UY8teRdcH_Jtf0hf8Q0FMouxxT3RS9iWiIXnF6pBY2Rf_mhqWg_0xI6AtPliyboDDYFtdhwraYuB4of5SWIOTmsCj9-2CxAGdihq34xcd0vhWDodMDp1N1VLkhGekS7z1R1eQlL1IuYs3zQBk-RZKgZ0UfjvzFDVvmbI3g24GDCb15s8lV1g4TWglDdtpjjev9nquSWhSBFhHqHs0kX5NWuyBbESYULrTwTojiCf-mt35Mm33q0nh9dHiPSHhOqn1_12Iwn"/>
+</div>
+<h1 class="font-headline-md text-headline-md text-primary tracking-tight">Farm Life</h1>
+</div>
+<div class="flex items-center gap-md bg-surface-container-high rounded-full px-4 py-1 border-2 border-surface-dim shadow-inner">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[#FBC02D]" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+<span class="font-label-md text-label-md text-on-surface">1,250</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[#29B6F6]" style="font-variation-settings: 'FILL' 1;">diamond</span>
+<span class="font-label-md text-label-md text-on-surface">50</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<div class="w-24 h-4 bg-surface-dim rounded-full overflow-hidden border border-outline-variant relative">
+<div class="absolute top-0 left-0 h-full bg-primary-container w-[80%] rounded-full shadow-[inset_0_2px_4px_rgba(255,255,255,0.4)]"></div>
+</div>
+<span class="font-label-md text-label-md text-on-surface">80/100</span>
+</div>
+</div>
+</header>
+<!-- NavigationDrawer (Left) -->
+<nav class="fixed left-0 top-16 h-[calc(100%-64px)] z-30 flex flex-col gap-gutter py-md px-xs bg-surface-container-low w-24 rounded-r-xl border-r-4 border-primary-container shadow-md justify-center">
+<button class="text-on-surface-variant flex flex-col items-center p-2 hover:scale-105 transition-transform active:scale-95 duration-100">
+<span class="material-symbols-outlined text-[32px]">map</span>
+<span class="font-label-md text-label-md mt-1">Map</span>
+</button>
+<button class="bg-primary-container text-on-primary-container rounded-xl border-b-4 border-on-primary-fixed-variant flex flex-col items-center p-2 hover:scale-105 transition-transform active:scale-95 duration-100 shadow-sm relative top-[-2px]">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="font-label-md text-label-md mt-1">Inventory</span>
+</button>
+<button class="text-on-surface-variant flex flex-col items-center p-2 hover:scale-105 transition-transform active:scale-95 duration-100">
+<span class="material-symbols-outlined text-[32px]">group</span>
+<span class="font-label-md text-label-md mt-1">Social</span>
+</button>
+<button class="text-on-surface-variant flex flex-col items-center p-2 hover:scale-105 transition-transform active:scale-95 duration-100">
+<span class="material-symbols-outlined text-[32px]">assignment</span>
+<span class="font-label-md text-label-md mt-1">Quests</span>
+</button>
+<button class="text-on-surface-variant flex flex-col items-center p-2 hover:scale-105 transition-transform active:scale-95 duration-100">
+<span class="material-symbols-outlined text-[32px]">storefront</span>
+<span class="font-label-md text-label-md mt-1">Shop</span>
+</button>
+</nav>
+<!-- NavigationDrawer (Right - Action Tools) -->
+<nav class="fixed right-0 top-16 h-[calc(100%-64px)] z-30 flex flex-col gap-gutter py-md px-xs bg-secondary-container w-24 rounded-l-xl border-l-4 border-secondary-fixed-dim shadow-md justify-center">
+<div class="text-center mb-2">
+<span class="font-headline-md text-headline-md text-secondary">Tools</span>
+</div>
+<button class="text-on-secondary-container flex flex-col items-center p-2 hover:translate-x-[-4px] transition-transform active:scale-90 duration-75">
+<span class="material-symbols-outlined text-[32px]">psychiatry</span>
+<span class="font-label-md text-label-md mt-1">Plant</span>
+</button>
+<button class="text-on-secondary-container flex flex-col items-center p-2 hover:translate-x-[-4px] transition-transform active:scale-90 duration-75">
+<span class="material-symbols-outlined text-[32px]">water_drop</span>
+<span class="font-label-md text-label-md mt-1">Water</span>
+</button>
+<button class="bg-secondary text-on-secondary rounded-xl border-b-4 border-on-secondary-fixed-variant flex flex-col items-center p-2 hover:translate-x-[-4px] transition-transform active:scale-90 duration-75 shadow-sm relative top-[-2px]">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">agriculture</span>
+<span class="font-label-md text-label-md mt-1">Harvest</span>
+</button>
+</nav>
+<!-- Main Playfield -->
+<main class="ml-24 mr-24 mt-16 p-lg h-[calc(100vh-64px)] w-full flex flex-col items-center justify-center relative overflow-hidden">
+<div class="w-full max-w-4xl bg-surface-container-lowest/80 backdrop-blur-sm p-md rounded-2xl border-2 border-outline-variant shadow-lg relative">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-sm flex items-center gap-xs absolute -top-5 left-8 bg-surface-container-lowest px-4 py-1 rounded-full border-2 border-outline-variant shadow-sm rotate-[-2deg]">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">grass</span>
+                My Farm
+            </h2>
+<div class="grid grid-cols-5 grid-rows-2 gap-sm mt-4">
+<!-- Plot 1: Empty -->
+<div class="aspect-square bg-[#8D6E63] rounded-xl border-4 border-[#5D4037] shadow-[inset_0_8px_16px_rgba(0,0,0,0.2)] flex items-center justify-center cursor-pointer hover:brightness-110 transition-all active:scale-95 group relative">
+<div class="absolute inset-0 rounded-lg border-2 border-dashed border-white/20 m-2 group-hover:animate-pulse"></div>
+</div>
+<!-- Plot 2: Growing -->
+<div class="aspect-square bg-[#8D6E63] rounded-xl border-4 border-[#5D4037] shadow-[inset_0_8px_16px_rgba(0,0,0,0.2)] flex items-center justify-center cursor-pointer hover:brightness-110 transition-all active:scale-95 relative">
+<span class="material-symbols-outlined text-secondary text-[48px] absolute bottom-2" style="font-variation-settings: 'FILL' 1;">eco</span>
+<div class="absolute top-2 right-2 bg-tertiary-fixed text-on-tertiary-container text-[10px] font-bold px-1 rounded-full">02:30</div>
+</div>
+<!-- Plot 3: Growing -->
+<div class="aspect-square bg-[#8D6E63] rounded-xl border-4 border-[#5D4037] shadow-[inset_0_8px_16px_rgba(0,0,0,0.2)] flex items-center justify-center cursor-pointer hover:brightness-110 transition-all active:scale-95 relative">
+<span class="material-symbols-outlined text-secondary text-[48px] absolute bottom-2" style="font-variation-settings: 'FILL' 1;">eco</span>
+<div class="absolute top-2 right-2 bg-tertiary-fixed text-on-tertiary-container text-[10px] font-bold px-1 rounded-full">01:15</div>
+</div>
+<!-- Plot 4: Ready -->
+<div class="aspect-square bg-[#8D6E63] rounded-xl border-4 border-[#5D4037] shadow-[inset_0_8px_16px_rgba(0,0,0,0.2)] flex items-center justify-center cursor-pointer hover:brightness-110 transition-all active:scale-95 relative overflow-hidden group">
+<div class="absolute inset-0 bg-secondary/20 animate-pulse rounded-lg"></div>
+<span class="text-5xl drop-shadow-md z-10 group-hover:-translate-y-2 transition-transform duration-300">🍓</span>
+</div>
+<!-- Plot 5: Locked -->
+<div class="aspect-square bg-surface-dim rounded-xl border-4 border-outline shadow-inner flex items-center justify-center cursor-not-allowed opacity-70">
+<div class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-on-surface-variant text-[32px]">lock</span>
+<span class="font-caption text-caption text-on-surface-variant font-bold bg-surface-container px-2 py-0.5 rounded-full border border-outline-variant">Lvl 5</span>
+</div>
+</div>
+<!-- Row 2 -->
+<!-- Plot 6: Empty -->
+<div class="aspect-square bg-[#8D6E63] rounded-xl border-4 border-[#5D4037] shadow-[inset_0_8px_16px_rgba(0,0,0,0.2)] flex items-center justify-center cursor-pointer hover:brightness-110 transition-all active:scale-95 group relative">
+<div class="absolute inset-0 rounded-lg border-2 border-dashed border-white/20 m-2 group-hover:animate-pulse"></div>
+</div>
+<!-- Plot 7: Ready -->
+<div class="aspect-square bg-[#8D6E63] rounded-xl border-4 border-[#5D4037] shadow-[inset_0_8px_16px_rgba(0,0,0,0.2)] flex items-center justify-center cursor-pointer hover:brightness-110 transition-all active:scale-95 relative overflow-hidden group">
+<div class="absolute inset-0 bg-secondary/20 animate-pulse rounded-lg"></div>
+<span class="text-5xl drop-shadow-md z-10 group-hover:-translate-y-2 transition-transform duration-300">🌽</span>
+</div>
+<!-- Plot 8: Empty -->
+<div class="aspect-square bg-[#8D6E63] rounded-xl border-4 border-[#5D4037] shadow-[inset_0_8px_16px_rgba(0,0,0,0.2)] flex items-center justify-center cursor-pointer hover:brightness-110 transition-all active:scale-95 group relative">
+<div class="absolute inset-0 rounded-lg border-2 border-dashed border-white/20 m-2 group-hover:animate-pulse"></div>
+</div>
+<!-- Plot 9: Locked -->
+<div class="aspect-square bg-surface-dim rounded-xl border-4 border-outline shadow-inner flex items-center justify-center cursor-not-allowed opacity-70">
+<div class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-on-surface-variant text-[32px]">lock</span>
+<span class="font-caption text-caption text-on-surface-variant font-bold bg-surface-container px-2 py-0.5 rounded-full border border-outline-variant">Lvl 10</span>
+</div>
+</div>
+<!-- Plot 10: Locked -->
+<div class="aspect-square bg-surface-dim rounded-xl border-4 border-outline shadow-inner flex items-center justify-center cursor-not-allowed opacity-70">
+<div class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-on-surface-variant text-[32px]">lock</span>
+<span class="font-caption text-caption text-on-surface-variant font-bold bg-surface-container px-2 py-0.5 rounded-full border border-outline-variant">Lvl 15</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

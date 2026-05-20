@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+.expo/
+.expo-shared/
+*.apk
+*.aab
+.env
+.env.local
+.env.*.local
+!.env.example
+coverage/
+.DS_Store
+*.log
+.turbo/
+apps/backend/prisma/migrations/**/migration_lock.toml

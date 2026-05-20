@@ -1,0 +1,21 @@
+{
+  "name": "funny-farm",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Funny Farm — production mobile MMORPG farm game monorepo",
+  "scripts": {
+    "dev:backend": "pnpm --filter @funny-farm/backend dev",
+    "dev:mobile": "pnpm --filter @funny-farm/mobile start",
+    "build": "pnpm -r build",
+    "build:backend": "pnpm --filter @funny-farm/backend build",
+    "build:mobile": "pnpm --filter @funny-farm/mobile build",
+    "prisma:generate": "pnpm --filter @funny-farm/backend prisma:generate",
+    "prisma:migrate": "pnpm --filter @funny-farm/backend prisma:migrate",
+    "docker:up": "docker compose -f docker/docker-compose.yml up -d",
+    "docker:down": "docker compose -f docker/docker-compose.yml down"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@9.15.0"
+}

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, orientation=landscape" name="viewport"/>
+<title>Funny Farm - Social</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700&amp;family=Rubik:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary": "#326578",
+                      "surface-container-high": "#f0e7da",
+                      "on-background": "#1f1b13",
+                      "inverse-on-surface": "#f9efe2",
+                      "surface-tint": "#9f4122",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-variant": "#ebe1d4",
+                      "surface": "#fff8f2",
+                      "tertiary-container": "#80b1c7",
+                      "on-primary": "#ffffff",
+                      "on-surface": "#1f1b13",
+                      "on-error": "#ffffff",
+                      "secondary-container": "#c9e7ca",
+                      "on-secondary-container": "#4e6952",
+                      "secondary": "#4a654e",
+                      "surface-container": "#f6ece0",
+                      "on-primary-container": "#752305",
+                      "inverse-surface": "#353027",
+                      "primary-fixed-dim": "#ffb59e",
+                      "surface-dim": "#e2d9cc",
+                      "on-secondary-fixed": "#07200e",
+                      "on-error-container": "#93000a",
+                      "secondary-fixed": "#cceacd",
+                      "on-primary-fixed-variant": "#7f2a0d",
+                      "primary": "#9f4122",
+                      "primary-fixed": "#ffdbd0",
+                      "surface-bright": "#fff8f2",
+                      "on-secondary-fixed-variant": "#334d37",
+                      "surface-container-low": "#fcf2e5",
+                      "on-surface-variant": "#56423c",
+                      "on-tertiary-fixed-variant": "#154d5f",
+                      "on-primary-fixed": "#3a0b00",
+                      "inverse-primary": "#ffb59e",
+                      "primary-container": "#ff8a65",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed-dim": "#b1ceb2",
+                      "background": "#fff8f2",
+                      "on-tertiary-fixed": "#001f29",
+                      "outline": "#89726b",
+                      "outline-variant": "#ddc0b8",
+                      "tertiary-fixed-dim": "#9ccee4",
+                      "on-tertiary-container": "#074457",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "tertiary-fixed": "#bbe9ff",
+                      "surface-container-highest": "#ebe1d4"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "sm": "12px",
+                      "gutter": "16px",
+                      "md": "24px",
+                      "margin-desktop": "32px",
+                      "base": "8px",
+                      "margin-mobile": "16px",
+                      "xl": "80px",
+                      "xs": "4px",
+                      "lg": "48px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Rubik"
+                      ],
+                      "headline-xl": [
+                              "Rubik"
+                      ],
+                      "headline-lg-mobile": [
+                              "Rubik"
+                      ],
+                      "headline-lg": [
+                              "Rubik"
+                      ],
+                      "body-md": [
+                              "Nunito Sans"
+                      ],
+                      "caption": [
+                              "Nunito Sans"
+                      ],
+                      "label-md": [
+                              "Nunito Sans"
+                      ],
+                      "body-lg": [
+                              "Nunito Sans"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-xl": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "caption": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      }
+              }
+            },
+          }
+    </script>
+<style>
+        /* Tactile/Skeuomorphic additions */
+        .chunky-btn-coral {
+            border-bottom: 4px solid var(--tw-colors-on-primary-container, #752305);
+            transition: transform 0.1s, border-bottom 0.1s;
+        }
+        .chunky-btn-coral:active {
+            transform: translateY(2px);
+            border-bottom-width: 2px;
+        }
+        .chunky-btn-mint {
+            border-bottom: 4px solid var(--tw-colors-on-secondary-container, #4e6952);
+            transition: transform 0.1s, border-bottom 0.1s;
+        }
+        .chunky-btn-mint:active {
+            transform: translateY(2px);
+            border-bottom-width: 2px;
+        }
+        
+        .soft-card {
+            border: 2px solid var(--tw-colors-surface-variant, #ebe1d4);
+        }
+        
+        /* Ensure landscape forces correct layout if possible via CSS */
+        @media screen and (orientation: portrait) {
+            body { display: none; } /* Strictly for the prompt's context, usually we wouldn't hide body */
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface h-screen w-screen overflow-hidden flex flex-row font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- NavigationDrawer (Left Rail) - Translated from JSON -->
+<nav class="bg-surface-container border-r-2 border-surface-variant shadow-sm w-[100px] h-full flex flex-col items-center pt-24 gap-sm shrink-0 z-40 relative">
+<div class="absolute top-4 w-16 h-16 rounded-full overflow-hidden border-2 border-primary-container bg-surface-lowest">
+<img alt="Funny Farm Logo" class="w-full h-full object-cover object-center" src="https://lh3.googleusercontent.com/aida/ADBb0ugnRSraK2HwSA3PungRQKnGOeLBgzzUZSzLG72e3wXHsQKIgclOXQSSz6BSG0r8_sy5xZBuCNI5YbYpiEQDx3p3aOzgJZ5bx3ucf6RHwWcJ4oMyVEarQ2Md2ez2Hxz4YmnWEz2prkCVZU7XqjpDBN7oRSQMQpBKvmzGYnWWNXrSDdQGEsW-HXBFNvRuCURq4kL0oTzC-vPCXKKbhh-IZTIPw_RTm33pwneVoi63wf-DcDkqH79kf09Lhup4"/>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-container-highest rounded-xl transition-colors active:scale-90 w-16 h-16 cursor-pointer">
+<span class="material-symbols-outlined text-[32px] mb-1" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-container-highest rounded-xl transition-colors active:scale-90 w-16 h-16 cursor-pointer">
+<span class="material-symbols-outlined text-[32px] mb-1" style="font-variation-settings: 'FILL' 1;">agriculture</span>
+<span class="font-label-md text-label-md">Farm</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-container-highest rounded-xl transition-colors active:scale-90 w-16 h-16 cursor-pointer">
+<span class="material-symbols-outlined text-[32px] mb-1" style="font-variation-settings: 'FILL' 1;">storefront</span>
+<span class="font-label-md text-label-md">Shop</span>
+</div>
+<!-- Active Tab: Social -->
+<div class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container border-b-4 border-secondary rounded-xl p-2 mx-2 hover:bg-surface-container-highest transition-colors active:scale-90 w-16 h-16 cursor-pointer transform -translate-y-1">
+<span class="material-symbols-outlined text-[32px] mb-1 text-secondary" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-label-md text-label-md text-secondary">Social</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-container-highest rounded-xl transition-colors active:scale-90 w-16 h-16 cursor-pointer">
+<span class="material-symbols-outlined text-[32px] mb-1" style="font-variation-settings: 'FILL' 1;">assignment_turned_in</span>
+<span class="font-label-md text-label-md">Quests</span>
+</div>
+</nav>
+<!-- Main Workspace -->
+<div class="flex-1 flex flex-col h-full overflow-hidden relative">
+<!-- TopAppBar (Top HUD) - Translated from JSON -->
+<header class="bg-surface flex justify-between items-center px-margin-mobile h-20 w-full z-50 shrink-0 border-b-2 border-surface-variant">
+<!-- Leading Avatar -->
+<div class="flex items-center gap-2">
+<div class="w-12 h-12 rounded-full border-2 border-primary-container bg-surface-variant overflow-hidden flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="A stylized, wholesome cartoon avatar of a player character wearing a straw hat. The avatar has soft, rounded features, big expressive eyes, and a warm smile, set against a bright, sunny pastel background. The art style evokes a cozy, hand-drawn aesthetic typical of relaxing farming simulator games, with a focus on appealing, squishy shapes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2GVGXIzQKv6WkMgKGP5TJWDqA_HDA_d-XxSteB1CFs31iyHJFI5FZsLS1KZbNFuufxOhgUOCaF6yVn7MEssEYZ6z46u1v7n9gXVl_IrhYioBknhq14kCbcGIjuppyqg3g9kMffL9UJKli8nSYPd1mnGQKL83o1wfylXG4fkEkOaXVL_rmuL_ynxqZL1a0cxbE531Wm0nN5o51JJAcIHQBNwqHps-3J7GvmdYc7TwmD_OfxFOv99iJPKz_9rlb8y279dvHVyNH0kQr"/>
+</div>
+<span class="font-headline-md text-headline-md-mobile text-on-surface">Farmer Sam</span>
+</div>
+<!-- Headline / Resource Bar -->
+<div class="flex items-center gap-4 bg-surface-container-low px-4 py-2 rounded-xl soft-card shadow-sm">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary-container text-[24px]" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">1,250</span>
+</div>
+<div class="w-px h-6 bg-surface-variant"></div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-tertiary-container text-[24px]" style="font-variation-settings: 'FILL' 1;">diamond</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">50</span>
+</div>
+<div class="w-px h-6 bg-surface-variant"></div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[24px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<div class="w-24 h-4 bg-surface-variant rounded-full overflow-hidden border border-outline-variant relative">
+<!-- Candy stripe progress fill -->
+<div class="absolute top-0 left-0 h-full w-[80%] bg-secondary rounded-full" style="background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.1) 0px, rgba(255,255,255,0.1) 4px, transparent 4px, transparent 8px);"></div>
+</div>
+<span class="font-caption text-caption text-on-surface-variant">80/100</span>
+</div>
+</div>
+<!-- Trailing Icon -->
+<button class="text-on-surface-variant hover:bg-surface-container-highest p-2 rounded-xl transition-colors active:scale-90">
+<span class="material-symbols-outlined text-[32px]">settings</span>
+</button>
+</header>
+<!-- Split View Content Area -->
+<main 20\"="" class="flex-1 flex flex-row overflow-hidden p-gutter gap-gutter bg-[url('data:image/svg+xml;utf8,&lt;svg width=\" height='\"20\"' xmlns='\"http://www.w3.org/2000/svg\"'><circle cx='\"2\"' cy='\"2\"' fill='\"%23ebe1d4\"/' r='\"1\"'>')]"&gt;
+            
+            <!-- Left Panel: Friend List (40%) -->
+<section class="w-[40%] flex flex-col bg-surface-container-low soft-card rounded-xl overflow-hidden shadow-sm">
+<!-- Search Header -->
+<div class="p-3 border-b-2 border-surface-variant bg-surface-container shrink-0">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant">search</span>
+<input class="w-full bg-surface pl-10 pr-4 py-2 rounded-xl border-2 border-surface-variant focus:border-primary focus:ring-0 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant transition-colors" placeholder="Add Friend..." type="text"/>
+</div>
+</div>
+<!-- Scrollable List -->
+<div class="flex-1 overflow-y-auto p-2 space-y-2">
+<!-- Selected Friend Item -->
+<div class="flex items-center gap-3 p-2 rounded-xl bg-secondary-container border-2 border-secondary cursor-pointer transform -rotate-1 transition-transform">
+<div class="relative">
+<img class="w-12 h-12 rounded-full border-2 border-on-secondary-container object-cover" data-alt="A stylized portrait of a female character named Farmer Jen, drawn in a cozy, soft-edged cartoon style. She has bright, welcoming eyes, freckles, and soft brown hair tied back. The lighting is warm and sunny, conveying a wholesome, friendly mood typical of a farm game avatar. The background is a simple soft pastel mint." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCq5HbnWm-YYsV3Q-gtANys7j_aRTxs90-aVPxveoa9_RQjUzzEO4fGPSV8lr8Ix_kRD9_XjEyDI524rfA3523Qvn94qFEvWI8WNprvQtEe47twyXO9osHAzDo6rfMtiVOFy2cdC7DLLulUcihV7y9HgEERZSNsvVxdg2kFfgnqPTY-DvwiD44kG-HTir5G292isruFzvKnSKBaglSI2uKTHeqsiRLR3vFzBj4y7KIXNZsK7keIfheH_EPScyLc7tKiYhnlD-xgS0Rv"/>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-[#4caf50] border-2 border-surface rounded-full"></div>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-headline-md text-[16px] text-on-secondary-container truncate leading-tight">Farmer Jen</h3>
+<p class="font-caption text-caption text-secondary truncate">Lv. 15 • Online</p>
+</div>
+</div>
+<!-- Friend Item 2 -->
+<div class="flex items-center gap-3 p-2 rounded-xl bg-surface hover:bg-surface-variant border-2 border-transparent hover:border-outline-variant cursor-pointer transition-colors">
+<div class="relative">
+<img class="w-12 h-12 rounded-full border-2 border-outline-variant object-cover" data-alt="A stylized cartoon portrait of a male character named Barnaby Bob. He has a scruffy but endearing beard, a soft, rounded face, and is wearing a cozy flannel shirt. The art style uses thick, friendly outlines and warm, autumnal colors, fitting perfectly into a whimsical farming MMORPG aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2neYTggr7M5mkR3aSk08mh3B_hGS4zPO4n4wSnrc-Up0xIzw_13Pu97qFNiyLVfroLGnSfrHoBAyg_GT8Fm1m2XRDd5J14yZLPylGKIoSqOhiNlyHa9ZOfL8nnsM8s3B3Yftep_e51erqk4VDDKrojPCCau4erPXhRStrfKBQM0YDm18VdaZj-vfajfTjFa8OW0R99CYzZdheSCMvOEgFyi-NhUHFOQokDGwXOIlo-D6Fxe751q92jyRkvF-Ag6Z9kKlqwR_DMRJB"/>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-outline border-2 border-surface rounded-full"></div>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-headline-md text-[16px] text-on-surface truncate leading-tight">Barnaby Bob</h3>
+<p class="font-caption text-caption text-on-surface-variant truncate">Lv. 12 • Offline</p>
+</div>
+</div>
+<!-- Friend Item 3 -->
+<div class="flex items-center gap-3 p-2 rounded-xl bg-surface hover:bg-surface-variant border-2 border-transparent hover:border-outline-variant cursor-pointer transition-colors">
+<div class="relative">
+<div class="w-12 h-12 rounded-full border-2 border-outline-variant bg-surface-dim flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">person</span>
+</div>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-[#4caf50] border-2 border-surface rounded-full"></div>
+</div>
+<div class="flex-1 min-w-0">
+<h3 class="font-headline-md text-[16px] text-on-surface truncate leading-tight">Daisy Duke</h3>
+<p class="font-caption text-caption text-on-surface-variant truncate">Lv. 8 • Online</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Panel: Selected Friend Profile (60%) -->
+<section class="w-[60%] flex flex-col h-full relative">
+<!-- Background decorative elements for the profile area -->
+<div class="absolute inset-0 bg-surface-container-high rounded-2xl soft-card shadow-sm overflow-hidden">
+<!-- Subtle landscape background hint -->
+<div class="absolute bottom-0 left-0 right-0 h-1/3 bg-secondary-fixed-dim opacity-30 rounded-t-[100px]"></div>
+</div>
+<div class="relative h-full flex flex-col items-center justify-center p-md z-10 text-center">
+<!-- Large Avatar & Badge -->
+<div class="relative mb-4 group cursor-pointer">
+<img class="w-32 h-32 rounded-full border-4 border-surface shadow-md object-cover transform group-hover:scale-105 transition-transform duration-300" data-alt="A highly detailed, stylized cartoon portrait of a female character named Farmer Jen. Drawn in a cozy, soft-edged storybook style. She has bright, welcoming eyes, freckles, and soft brown hair tied back. The lighting is warm and sunny, conveying a wholesome, friendly mood typical of a farm game avatar. The background is a simple soft pastel mint." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBb4FFjwG8wGLpjwr_6WxK0hJKrVcxiSQJrTJFpked9T5Ar6r7D38zwnAnBdMe2MCooQAu2T25NzEjRpmqVLCoajkCwb8t0cQOgky3qveizBylPG0VVtqUFoAKAZmY2FZ0_eJ-mqJgj5bk9IzIpvM5X1sXTRbWWTXnuwk2Z1FcTJBJ52G33Iwm3teJi7m2EsMWOPRdIUqZq80Wbmu6SbuJWqAdV5962Af_S-WhrUQpwU05qVyYi1BEXD3I-pL-QO4BID0_m1P4gu97d"/>
+<!-- Mascot decoration indicating they are a 'pro' player or have a specific pet -->
+<div class="absolute -bottom-2 -right-4 w-16 h-16 rounded-full border-2 border-surface bg-surface-lowest overflow-hidden shadow-sm rotate-[15deg]">
+<img alt="Funny Farm Mascots" class="w-full h-full object-cover scale-150 origin-top" src="https://lh3.googleusercontent.com/aida/ADBb0uhwRS2i1LUT9Z-aPVKd-X2culGJHrp2LF-3fi0OOizGAZcj0kHKGyIWUeg1Ou6cS36tM0mme5fA3Fy-pjJ1LPbQyNhw33gKitTF1PKK4wtkCwEBEdFWqIJ56gVawO1m3jEEJEVC5M0zPhYeykolTQBoniOjNWFr7ZQDUl-aKKz2ZdJyrIEvYr-sqztaQfhy4HmNw-8qT8V4Ppfn70wox9gmy70ZIAhz_MbQBZGGu2Y-sJgYiHlA6IaHKbg"/>
+</div>
+<!-- Level Badge -->
+<div class="absolute -top-2 -left-2 bg-primary-container text-on-primary-container px-3 py-1 rounded-full font-label-md text-label-md font-bold shadow-sm border-2 border-surface rotate-[-10deg]">
+                            Lv. 15
+                        </div>
+</div>
+<!-- Name and Stats -->
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-1">Farmer Jen</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex items-center justify-center gap-1">
+<span class="w-2 h-2 bg-[#4caf50] rounded-full inline-block"></span> Playing in Sunny Valley
+                    </p>
+<!-- Action Buttons -->
+<div class="flex gap-4 w-full max-w-[300px]">
+<button class="flex-1 bg-secondary-container text-on-secondary-container font-label-md text-label-md py-3 px-4 rounded-xl chunky-btn-mint flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">location_on</span>
+                            Visit Farm
+                        </button>
+<button class="flex-1 bg-primary text-on-primary font-label-md text-label-md py-3 px-4 rounded-xl chunky-btn-coral flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">redeem</span>
+                            Send Gift
+                        </button>
+</div>
+</div>
+</section>
+</circle></main>
+</div>
+</body></html>

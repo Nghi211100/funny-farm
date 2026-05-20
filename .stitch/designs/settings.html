@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>Funny Farm Settings</title>
+<!-- Google Fonts & Material Symbols -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700&amp;family=Rubik:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-on-surface": "#f9efe2",
+                    "background": "#fff8f2",
+                    "on-secondary-fixed-variant": "#334d37",
+                    "secondary-fixed": "#cceacd",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#e2d9cc",
+                    "error": "#ba1a1a",
+                    "surface-container-lowest": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "primary-fixed-dim": "#ffb59e",
+                    "on-tertiary-container": "#074457",
+                    "on-primary-container": "#752305",
+                    "inverse-surface": "#353027",
+                    "on-tertiary-fixed-variant": "#154d5f",
+                    "tertiary-fixed-dim": "#9ccee4",
+                    "on-secondary-container": "#4e6952",
+                    "surface-container": "#f6ece0",
+                    "on-tertiary-fixed": "#001f29",
+                    "tertiary-container": "#80b1c7",
+                    "on-primary-fixed-variant": "#7f2a0d",
+                    "surface-variant": "#ebe1d4",
+                    "surface-container-high": "#f0e7da",
+                    "secondary-container": "#c9e7ca",
+                    "on-tertiary": "#ffffff",
+                    "tertiary": "#326578",
+                    "on-surface": "#1f1b13",
+                    "on-secondary": "#ffffff",
+                    "surface": "#fff8f2",
+                    "primary-fixed": "#ffdbd0",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#fcf2e5",
+                    "surface-bright": "#fff8f2",
+                    "outline-variant": "#ddc0b8",
+                    "tertiary-fixed": "#bbe9ff",
+                    "primary": "#9f4122",
+                    "inverse-primary": "#ffb59e",
+                    "primary-container": "#ff8a65",
+                    "outline": "#89726b",
+                    "on-primary-fixed": "#3a0b00",
+                    "secondary-fixed-dim": "#b1ceb2",
+                    "surface-container-highest": "#ebe1d4",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed": "#07200e",
+                    "on-background": "#1f1b13",
+                    "surface-tint": "#9f4122",
+                    "secondary": "#4a654e",
+                    "on-surface-variant": "#56423c"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "margin-desktop": "32px",
+                    "lg": "48px",
+                    "sm": "12px",
+                    "md": "24px",
+                    "xs": "4px",
+                    "gutter": "16px",
+                    "xl": "80px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Rubik"],
+                    "caption": ["Nunito Sans"],
+                    "body-lg": ["Nunito Sans"],
+                    "label-md": ["Nunito Sans"],
+                    "headline-xl": ["Rubik"],
+                    "headline-md": ["Rubik"],
+                    "body-md": ["Nunito Sans"],
+                    "headline-lg-mobile": ["Rubik"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        /* Custom Styles for Wholesome Cartoon Aesthetic */
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .chunky-btn {
+            border-bottom-width: 4px;
+            border-bottom-color: theme('colors.on-primary-container');
+            transition: transform 0.1s ease, border-bottom-width 0.1s ease;
+        }
+        
+        .chunky-btn:active {
+            transform: translateY(2px);
+            border-bottom-width: 2px;
+        }
+        
+        .card-panel {
+            background-color: theme('colors.surface-container-lowest');
+            border: 2px solid theme('colors.surface-variant');
+            box-shadow: 0 4px 0 theme('colors.surface-variant');
+        }
+        
+        /* Toggle Switch Styling */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: theme('colors.primary');
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: theme('colors.primary');
+        }
+        
+        /* Layout specific for landscape mobile */
+        @media (orientation: landscape) and (max-height: 500px) {
+            .landscape-main-container {
+                height: 100vh;
+                display: flex;
+                flex-direction: row;
+                overflow: hidden;
+            }
+            .landscape-nav {
+                width: 80px; /* Slimmer for landscape */
+                flex-shrink: 0;
+                overflow-y: auto;
+            }
+            .landscape-content {
+                flex-grow: 1;
+                display: flex;
+                flex-direction: column;
+                height: 100vh;
+                overflow: hidden;
+            }
+            .landscape-scroll-area {
+                flex-grow: 1;
+                overflow-y: auto;
+                padding-bottom: env(safe-area-inset-bottom);
+            }
+            .landscape-topbar {
+                height: 60px;
+                flex-shrink: 0;
+            }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="antialiased overflow-hidden">
+<div class="landscape-main-container w-full bg-background">
+<!-- NavigationDrawer (Adapted for Landscape Rail) -->
+<nav class="landscape-nav bg-surface-container dark:bg-surface-container-lowest border-r-2 border-surface-variant dark:border-outline-variant shadow-sm z-40 flex flex-col items-center py-margin-mobile gap-base">
+<!-- Logo Area -->
+<div class="mb-sm">
+<span class="material-symbols-outlined text-headline-md font-headline-md text-primary" style="font-variation-settings: 'FILL' 1;">
+                agriculture
+            </span>
+</div>
+<!-- Nav Items -->
+<div class="flex flex-col gap-sm w-full px-xs">
+<!-- Inactive: Account -->
+<button class="flex flex-col items-center justify-center gap-xs text-on-surface-variant p-sm hover:bg-surface-container-highest transition-all rounded-lg w-full">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">account_circle</span>
+<span class="font-caption text-caption text-[10px] leading-tight hidden md:block">Account</span>
+</button>
+<!-- Inactive: Graphics -->
+<button class="flex flex-col items-center justify-center gap-xs text-on-surface-variant p-sm hover:bg-surface-container-highest transition-all rounded-lg w-full">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">palette</span>
+<span class="font-caption text-caption text-[10px] leading-tight hidden md:block">Graphics</span>
+</button>
+<!-- Inactive: Audio -->
+<button class="flex flex-col items-center justify-center gap-xs text-on-surface-variant p-sm hover:bg-surface-container-highest transition-all rounded-lg w-full">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">volume_up</span>
+<span class="font-caption text-caption text-[10px] leading-tight hidden md:block">Audio</span>
+</button>
+<!-- Active: Settings/Support (Mapping Settings intent to closest match, let's use Support/Help as proxy or general active state if Settings isn't explicit in JSON, but we are ON settings. The prompt implies we are designing Settings. The JSON has Support. Let's make Support active) -->
+<button class="flex flex-col items-center justify-center gap-xs bg-primary-container text-on-primary-container rounded-lg p-sm border-b-4 border-primary hover:bg-surface-container-highest transition-all scale-95 duration-100 w-full">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">help</span>
+<span class="font-caption text-caption text-[10px] leading-tight hidden md:block">Support</span>
+</button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="landscape-content bg-background relative pl-[env(safe-area-inset-left)]">
+<!-- TopAppBar -->
+<header class="landscape-topbar bg-surface dark:bg-surface-dim border-b-2 border-surface-variant dark:border-outline-variant flex justify-between items-center w-full px-margin-mobile">
+<!-- Leading -->
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full border-2 border-primary overflow-hidden bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">face</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim hidden sm:block">Adventurer HUD</h1>
+</div>
+<!-- Trailing (Currencies) -->
+<div class="flex items-center gap-sm">
+<!-- Gold -->
+<div class="flex items-center bg-surface-container-low rounded-full px-sm py-xs border-2 border-surface-variant">
+<span class="material-symbols-outlined text-yellow-500 mr-xs" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+<span class="font-label-md text-label-md text-on-surface">1,250</span>
+</div>
+<!-- Gems -->
+<div class="flex items-center bg-surface-container-low rounded-full px-sm py-xs border-2 border-surface-variant hidden xs:flex">
+<span class="material-symbols-outlined text-tertiary mr-xs" style="font-variation-settings: 'FILL' 1;">diamond</span>
+<span class="font-label-md text-label-md text-on-surface">45</span>
+</div>
+<!-- Energy -->
+<div class="flex items-center bg-surface-container-low rounded-full px-sm py-xs border-2 border-surface-variant">
+<span class="material-symbols-outlined text-primary mr-xs" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="font-label-md text-label-md text-on-surface">20/50</span>
+</div>
+</div>
+</header>
+<!-- Scrollable Canvas -->
+<main class="landscape-scroll-area p-margin-mobile pr-[calc(theme('spacing.margin-mobile')+env(safe-area-inset-right))]">
+<div class="max-w-2xl mx-auto flex flex-col gap-md pb-xl">
+<!-- Page Title -->
+<div class="flex items-center gap-sm mt-xs">
+<span class="material-symbols-outlined text-headline-md font-headline-md text-primary" style="font-variation-settings: 'FILL' 1;">settings</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Settings</h2>
+</div>
+<!-- Settings Card Panel -->
+<div class="card-panel rounded-xl p-md flex flex-col gap-sm">
+<!-- Sound Effects Row -->
+<div class="flex justify-between items-center py-xs">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">music_note</span>
+</div>
+<span class="font-body-lg text-body-lg text-on-surface">Sound Effects</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer border-surface-variant z-10 top-0 left-0 checked:border-primary transition-all duration-200" id="toggle-sfx" name="toggle-sfx" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-variant cursor-pointer transition-colors duration-200" for="toggle-sfx"></label>
+</div>
+</div>
+<hr class="border-t-2 border-surface-variant opacity-50"/>
+<!-- Music Row -->
+<div class="flex justify-between items-center py-xs">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">graphic_eq</span>
+</div>
+<span class="font-body-lg text-body-lg text-on-surface">Music</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer border-surface-variant z-10 top-0 left-0 checked:border-primary transition-all duration-200" id="toggle-music" name="toggle-music" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-variant cursor-pointer transition-colors duration-200" for="toggle-music"></label>
+</div>
+</div>
+<hr class="border-t-2 border-surface-variant opacity-50"/>
+<!-- Notifications Row -->
+<div class="flex justify-between items-center py-xs">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">notifications</span>
+</div>
+<span class="font-body-lg text-body-lg text-on-surface">Notifications</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer border-surface-variant z-10 top-0 left-0 transition-all duration-200" id="toggle-notif" name="toggle-notif" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-variant cursor-pointer transition-colors duration-200" for="toggle-notif"></label>
+</div>
+</div>
+<hr class="border-t-2 border-surface-variant opacity-50"/>
+<!-- Haptics Row -->
+<div class="flex justify-between items-center py-xs">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">vibration</span>
+</div>
+<span class="font-body-lg text-body-lg text-on-surface">Haptics</span>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer border-surface-variant z-10 top-0 left-0 checked:border-primary transition-all duration-200" id="toggle-haptics" name="toggle-haptics" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-variant cursor-pointer transition-colors duration-200" for="toggle-haptics"></label>
+</div>
+</div>
+</div>
+<!-- Secondary Settings Card -->
+<div class="card-panel rounded-xl p-md flex flex-col gap-sm">
+<!-- Language Selection -->
+<div class="flex justify-between items-center py-xs">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant">language</span>
+<span class="font-body-lg text-body-lg text-on-surface">Language</span>
+</div>
+<select class="bg-surface border-2 border-surface-variant rounded-lg px-sm py-xs font-label-md text-label-md text-on-surface focus:outline-none focus:border-primary">
+<option>English</option>
+<option>Español</option>
+<option>Français</option>
+</select>
+</div>
+</div>
+<!-- Footer Links & Version -->
+<div class="flex flex-col items-center justify-center gap-xs mt-sm">
+<button class="font-label-md text-label-md text-tertiary underline decoration-tertiary/50 hover:text-tertiary-fixed-dim transition-colors">Privacy Policy</button>
+<span class="font-caption text-caption text-on-surface-variant">Version 1.0.0</span>
+</div>
+<!-- Save Action -->
+<div class="mt-md flex justify-center w-full">
+<button class="chunky-btn w-full md:w-2/3 bg-primary text-on-primary font-headline-md text-headline-md py-sm rounded-xl hover:bg-primary-container hover:text-on-primary-container">
+                        Save Changes
+                    </button>
+</div>
+</div>
+</main>
+</div>
+</div>
+<script>
+    // Simple script to handle toggle visuals if needed beyond CSS
+    document.querySelectorAll('.toggle-checkbox').forEach(toggle => {
+        toggle.addEventListener('change', function() {
+            // Can trigger a small sound effect or haptic feedback here in a real app
+        });
+    });
+</script>
+</body></html>

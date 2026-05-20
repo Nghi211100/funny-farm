@@ -1,0 +1,250 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(uuid())
+  email         String?   @unique
+  passwordHash  String?
+  displayName   String
+  avatarUrl     String?
+  isGuest       Boolean   @default(false)
+  googleId      String?   @unique
+  coins         Int       @default(500)
+  gems          Int       @default(10)
+  lastLoginAt   DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  farm          Farm?
+  inventory     Inventory[]
+  friendsInit   Friend[]  @relation("FriendInitiator")
+  friendsRecv   Friend[]  @relation("FriendReceiver")
+  tradesSent    Trade[]   @relation("TradeSender")
+  tradesRecv    Trade[]   @relation("TradeReceiver")
+  guildMember   GuildMember?
+  chatMessages  ChatMessage[]
+  leaderboard   LeaderboardEntry[]
+  sessions      Session[]
+}
+
+model Session {
+  id           String   @id @default(uuid())
+  userId       String
+  refreshToken String   @unique
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Farm {
+  id        String   @id @default(uuid())
+  userId    String   @unique
+  name      String   @default("My Farm")
+  level     Int      @default(1)
+  xp        Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plots  Plot[]
+  animals Animal[]
+}
+
+model Plot {
+  id         String    @id @default(uuid())
+  farmId     String
+  index      Int
+  unlocked   Boolean   @default(false)
+  cropState  String    @default("EMPTY")
+  seedItemId String?
+  plantedAt  DateTime?
+  growsAt    DateTime?
+  wateredAt  DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  farm Farm @relation(fields: [farmId], references: [id], onDelete: Cascade)
+
+  @@unique([farmId, index])
+  @@index([farmId])
+}
+
+model Crop {
+  id           String  @id @default(uuid())
+  itemId       String  @unique
+  name         String
+  growSeconds  Int
+  harvestXp    Int     @default(5)
+  harvestCoins Int     @default(10)
+  rarity       String  @default("COMMON")
+  item         Item    @relation(fields: [itemId], references: [id])
+}
+
+model Animal {
+  id        String   @id @default(uuid())
+  farmId    String
+  itemId    String
+  name      String
+  happiness Int      @default(100)
+  fedAt     DateTime?
+  createdAt DateTime @default(now())
+
+  farm Farm @relation(fields: [farmId], references: [id], onDelete: Cascade)
+  item Item @relation(fields: [itemId], references: [id])
+
+  @@index([farmId])
+}
+
+model Item {
+  id          String   @id @default(uuid())
+  slug        String   @unique
+  name        String
+  description String?
+  category    String
+  stackable   Boolean  @default(true)
+  maxStack    Int      @default(99)
+  buyPrice    Int?
+  sellPrice   Int?
+  isLimited   Boolean  @default(false)
+  isDaily     Boolean  @default(false)
+  imageUrl    String?
+  createdAt   DateTime @default(now())
+
+  crop         Crop?
+  inventory    Inventory[]
+  shopListings ShopListing[]
+  animals      Animal[]
+}
+
+model Inventory {
+  id        String   @id @default(uuid())
+  userId    String
+  itemId    String
+  quantity  Int      @default(1)
+  slot      Int?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  item Item @relation(fields: [itemId], references: [id])
+
+  @@unique([userId, itemId])
+  @@index([userId])
+}
+
+model Friend {
+  id          String   @id @default(uuid())
+  initiatorId String
+  receiverId  String
+  status      String   @default("PENDING")
+  createdAt   DateTime @default(now())
+
+  initiator User @relation("FriendInitiator", fields: [initiatorId], references: [id], onDelete: Cascade)
+  receiver  User @relation("FriendReceiver", fields: [receiverId], references: [id], onDelete: Cascade)
+
+  @@unique([initiatorId, receiverId])
+}
+
+model Trade {
+  id              String   @id @default(uuid())
+  senderId        String
+  receiverId      String
+  status          String   @default("PENDING")
+  offeredItems    Json     @default("[]")
+  requestedItems  Json     @default("[]")
+  offeredCoins    Int      @default(0)
+  requestedCoins  Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  sender   User @relation("TradeSender", fields: [senderId], references: [id])
+  receiver User @relation("TradeReceiver", fields: [receiverId], references: [id])
+
+  @@index([senderId, receiverId])
+}
+
+model Guild {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  description String?
+  emblemUrl   String?
+  level       Int      @default(1)
+  createdAt   DateTime @default(now())
+
+  members GuildMember[]
+  chats   ChatMessage[]
+}
+
+model GuildMember {
+  id       String   @id @default(uuid())
+  guildId  String
+  userId   String   @unique
+  role     String   @default("MEMBER")
+  joinedAt DateTime @default(now())
+
+  guild Guild @relation(fields: [guildId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([guildId])
+}
+
+model ChatMessage {
+  id          String   @id @default(uuid())
+  senderId    String
+  channel     String
+  content     String
+  guildId     String?
+  recipientId String?
+  createdAt   DateTime @default(now())
+
+  sender User  @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  guild  Guild? @relation(fields: [guildId], references: [id])
+
+  @@index([channel, createdAt])
+}
+
+model ShopListing {
+  id        String   @id @default(uuid())
+  itemId    String
+  price     Int
+  currency  String   @default("COINS")
+  stock     Int?
+  startsAt  DateTime?
+  endsAt    DateTime?
+  isActive  Boolean  @default(true)
+
+  item Item @relation(fields: [itemId], references: [id])
+}
+
+model LeaderboardEntry {
+  id        String   @id @default(uuid())
+  userId    String
+  metric    String
+  score     Int      @default(0)
+  season    String   @default("default")
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, metric, season])
+  @@index([metric, season, score])
+}
+
+model WorldEvent {
+  id          String   @id @default(uuid())
+  title       String
+  description String
+  bonusType   String
+  bonusValue  Float
+  startsAt    DateTime
+  endsAt      DateTime
+  isActive    Boolean  @default(true)
+}

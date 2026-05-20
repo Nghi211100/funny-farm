@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Top Farmers Leaderboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700&amp;family=Rubik:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#f6ece0",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-surface": "#1f1b13",
+                    "tertiary-fixed": "#bbe9ff",
+                    "on-tertiary-container": "#074457",
+                    "error": "#ba1a1a",
+                    "on-surface-variant": "#56423c",
+                    "inverse-primary": "#ffb59e",
+                    "primary-container": "#ff8a65",
+                    "surface-container-highest": "#ebe1d4",
+                    "on-error-container": "#93000a",
+                    "surface": "#fff8f2",
+                    "on-secondary-container": "#4e6952",
+                    "on-secondary-fixed": "#07200e",
+                    "error-container": "#ffdad6",
+                    "tertiary": "#326578",
+                    "background": "#fff8f2",
+                    "on-tertiary-fixed": "#001f29",
+                    "surface-dim": "#e2d9cc",
+                    "outline": "#89726b",
+                    "secondary-container": "#c9e7ca",
+                    "outline-variant": "#ddc0b8",
+                    "on-background": "#1f1b13",
+                    "surface-variant": "#ebe1d4",
+                    "surface-bright": "#fff8f2",
+                    "surface-container-low": "#fcf2e5",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-high": "#f0e7da",
+                    "primary-fixed-dim": "#ffb59e",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#9ccee4",
+                    "primary-fixed": "#ffdbd0",
+                    "inverse-surface": "#353027",
+                    "on-tertiary-fixed-variant": "#154d5f",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#334d37",
+                    "on-primary-fixed": "#3a0b00",
+                    "secondary-fixed": "#cceacd",
+                    "secondary-fixed-dim": "#b1ceb2",
+                    "on-primary-fixed-variant": "#7f2a0d",
+                    "secondary": "#4a654e",
+                    "primary": "#9f4122",
+                    "tertiary-container": "#80b1c7",
+                    "surface-tint": "#9f4122",
+                    "inverse-on-surface": "#f9efe2",
+                    "on-primary-container": "#752305"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "base": "8px",
+                    "xs": "4px",
+                    "xl": "80px",
+                    "gutter": "16px",
+                    "lg": "48px",
+                    "md": "24px",
+                    "margin-desktop": "32px",
+                    "sm": "12px"
+            },
+            "fontFamily": {
+                    "caption": [
+                            "Nunito Sans"
+                    ],
+                    "body-lg": [
+                            "Nunito Sans"
+                    ],
+                    "headline-md": [
+                            "Rubik"
+                    ],
+                    "headline-lg-mobile": [
+                            "Rubik"
+                    ],
+                    "label-md": [
+                            "Nunito Sans"
+                    ],
+                    "headline-xl": [
+                            "Rubik"
+                    ],
+                    "headline-lg": [
+                            "Rubik"
+                    ],
+                    "body-md": [
+                            "Nunito Sans"
+                    ]
+            },
+            "fontSize": {
+                    "caption": [
+                            "12px",
+                            {
+                                    "lineHeight": "1.4",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "1.6",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "1.3",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "28px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "label-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-xl": [
+                            "48px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "1.5",
+                                    "fontWeight": "400"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Landscape specific styling */
+        body {
+            /* Force landscape dimensions for preview */
+            width: 844px;
+            height: 390px;
+            overflow: hidden;
+            background-color: #fff8f2; /* background color */
+            background-image: radial-gradient(#ebe1d4 1px, transparent 1px);
+            background-size: 20px 20px;
+            margin: 0;
+            display: flex;
+        }
+        
+        .chunky-button {
+            border-bottom-width: 4px;
+            border-bottom-color: rgba(0,0,0,0.2);
+            transition: transform 0.1s, border-bottom-width 0.1s;
+        }
+        .chunky-button:active {
+            transform: translateY(2px);
+            border-bottom-width: 2px;
+        }
+        
+        .card-tilted:nth-child(even) { transform: rotate(1deg); }
+        .card-tilted:nth-child(odd) { transform: rotate(-1deg); }
+        
+        /* Scrollbar hiding for clean UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface flex flex-row">
+<!-- NavigationDrawer (SideNav for landscape) -->
+<nav class="h-screen w-20 fixed left-0 top-0 flex flex-col items-center py-md bg-surface-container border-r-2 border-outline-variant flex flex-col gap-md items-center h-full pt-20 z-50">
+<div aria-label="MENU" class="font-headline-md text-headline-md text-primary mb-md font-bold">
+<span class="material-symbols-outlined" data-icon="menu" style="font-variation-settings: 'FILL' 1;">menu</span>
+</div>
+<!-- Home -->
+<div class="flex flex-col items-center gap-xs cursor-pointer hover:bg-surface-container-highest rounded-xl transition-all text-on-surface-variant p-2 w-16 group">
+<span class="material-symbols-outlined group-hover:scale-95 transition-transform" data-icon="home">home</span>
+<span class="font-label-md text-label-md text-[10px]">Home</span>
+</div>
+<!-- Social (Active for Leaderboard) -->
+<div class="flex flex-col items-center gap-xs cursor-pointer bg-primary-container text-on-primary-container rounded-xl border-b-4 border-primary p-2 w-16 scale-90 duration-150">
+<span class="material-symbols-outlined" data-icon="group" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-label-md text-label-md text-[10px]">Social</span>
+</div>
+<!-- Market -->
+<div class="flex flex-col items-center gap-xs cursor-pointer hover:bg-surface-container-highest rounded-xl transition-all text-on-surface-variant p-2 w-16 group">
+<span class="material-symbols-outlined group-hover:scale-95 transition-transform" data-icon="storefront">storefront</span>
+<span class="font-label-md text-label-md text-[10px]">Market</span>
+</div>
+<!-- Inventory -->
+<div class="flex flex-col items-center gap-xs cursor-pointer hover:bg-surface-container-highest rounded-xl transition-all text-on-surface-variant p-2 w-16 group">
+<span class="material-symbols-outlined group-hover:scale-95 transition-transform" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md text-[10px]">Inventory</span>
+</div>
+<!-- Quests -->
+<div class="flex flex-col items-center gap-xs cursor-pointer hover:bg-surface-container-highest rounded-xl transition-all text-on-surface-variant p-2 w-16 group mt-auto">
+<span class="material-symbols-outlined group-hover:scale-95 transition-transform" data-icon="assignment">assignment</span>
+<span class="font-label-md text-label-md text-[10px]">Quests</span>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="ml-20 flex-1 flex flex-col h-full relative overflow-hidden">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-surface-container-low border-b-2 border-outline-variant flex justify-between items-center px-gutter py-base z-40">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-primary-container border-2 border-primary overflow-hidden flex-shrink-0">
+<img alt="Farmer Profile" class="w-full h-full object-cover" data-alt="A cheerful 3D cartoon farmer character avatar. The portrait features warm, wholesome colors, primarily rich terracotta and soft mint, set against a cozy canvas-textured background. Bright, high-key lighting creates a friendly, approachable mood, fitting perfectly into a playful, modern storybook farming game aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVbQ9wd-aIRvkDV0yf4IjUzm7tEGxFL4SvixbCsiaug8oBScaV-PEdAv48j_nIA2KD0qq2IZhjqIHo7wUDPUDKjgdFaA_18LHMfVzoRuk-DfEGXfFMR71OLpOnA-xG3f4xjmIcL7FM6X2jhg9CVbThKuyHhroOerV9_EmzNGojigv86g25bMoIJZipvDTm48y_0sjrm-od-jXXTfIGnzFTKC1F83vGWv0FgsrRI-qqis_savK0riuQwOo1YksAhOXhC6_5AlVglfma"/>
+</div>
+<h1 class="font-headline-md text-headline-md text-primary font-bold">Funny Farm</h1>
+</div>
+<div class="flex items-center gap-md font-label-md text-label-md text-on-surface-variant bg-surface-container-highest px-md py-xs rounded-full border-2 border-outline-variant">
+<div class="flex items-center gap-xs">
+<span>1,250</span>
+<span>🪙</span>
+</div>
+<div class="flex items-center gap-xs">
+<span>450</span>
+<span>💎</span>
+</div>
+<div class="flex items-center gap-xs">
+<span>85</span>
+<span>⚡</span>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="flex-1 overflow-y-auto no-scrollbar p-gutter flex flex-col gap-md">
+<div class="flex justify-between items-end mb-xs">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-extrabold tracking-tight">Top Farmers</h2>
+<div class="bg-secondary-container text-on-secondary-container font-label-md text-label-md px-md py-xs rounded-full border-2 border-secondary font-bold">
+                    Season 4
+                </div>
+</div>
+<!-- Horizontal Podium Section -->
+<div class="flex justify-center items-end gap-sm h-48 mb-md relative">
+<!-- Rank 2 (Silver) -->
+<div class="flex flex-col items-center w-32 relative translate-y-4">
+<div class="w-16 h-16 rounded-full border-4 border-[#C0C0C0] overflow-hidden mb-2 relative z-10 bg-surface">
+<img alt="Player 2" class="w-full h-full object-cover" data-alt="A stylized 3D cartoon avatar of a female farmer with a friendly smile. Warm, wholesome pastel colors. Cozy, approachable aesthetic matching a modern storybook farming simulation game. High key lighting, soft forms." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7noFiF3XtacqCY0OSam99kEa3iIKt_vXSy65Td1GEvjABZTczmmR7qjz_LbRJeJylDawiaJsTluXbsLuPyOos44o4byMoeUaFAa9Ghw8eZOmAqQ1fVaMiNmlf6ac2QnhMDO0ZqLJEEmm2QnuM52vDxU8e3paIoJryQAqefVLSZGVocvpnA1lzIqYLykSyTfumRILE0-3KgO2RQRGV5BV2Sb0ciH8zuA49rrl6oq5_JiO8YdOlEDapMEqUp3a04W6AY7MOqmI2emDs"/>
+</div>
+<div class="bg-[#e2d9cc] w-full h-24 rounded-t-xl border-t-4 border-l-4 border-r-4 border-outline flex flex-col items-center justify-start pt-xs shadow-inner relative z-0">
+<div class="font-headline-md text-headline-md font-bold text-[#707070] bg-[#f0e7da] w-8 h-8 rounded-full flex items-center justify-center -mt-6 border-2 border-[#C0C0C0]">2</div>
+<span class="font-label-md text-label-md text-on-surface mt-sm truncate w-full text-center px-1">DaisyMae</span>
+<span class="font-caption text-caption text-on-surface-variant font-bold">18,420 Pts</span>
+</div>
+</div>
+<!-- Rank 1 (Gold) -->
+<div class="flex flex-col items-center w-40 relative z-20 -translate-y-2">
+<div class="absolute -top-6 text-2xl animate-bounce">👑</div>
+<div class="w-20 h-20 rounded-full border-4 border-[#FFD700] overflow-hidden mb-2 relative z-10 bg-surface shadow-lg">
+<img alt="Player 1" class="w-full h-full object-cover" data-alt="A stylized 3D cartoon avatar of a male farmer with a confident, cheerful expression. Warm, wholesome pastel colors, featuring terracotta and cream hues. Cozy, approachable aesthetic matching a modern storybook farming simulation game. High key lighting, soft hand-crafted feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUG5ahwqjGcg2oHkB6opMntEO5UqDbzGMMn7j5hxzcVyF34ZiyjXs3tzUfct5nXva5N4deeDn2o9QeLQJdgg48n1myaGaCPZSa-uNy7Jyk7wlT38DcuTth50GOCqAt_UDgLKh5lXCBiUEvwYbywiIwpCPwK1Fyk5V715YDy9Q0CqAaaj04ls9RRyCF9Sz4mnuas_Uj92kywTeLjFOA4-Mlm92hAIBq43f4eOLC8QUAJbe-JjnknOSgfnF_b93Ybsn6nb5HMWhWtqkn"/>
+</div>
+<div class="bg-primary-container w-full h-32 rounded-t-xl border-t-4 border-l-4 border-r-4 border-primary flex flex-col items-center justify-start pt-xs shadow-inner relative z-0">
+<div class="font-headline-md text-headline-md font-bold text-on-primary-container bg-surface w-10 h-10 rounded-full flex items-center justify-center -mt-7 border-4 border-[#FFD700]">1</div>
+<span class="font-label-md text-label-md text-on-primary-container mt-sm font-bold text-lg truncate w-full text-center px-1">TractorTom</span>
+<span class="font-caption text-caption text-on-primary-container font-extrabold bg-surface/30 px-2 py-0.5 rounded-full mt-1">24,150 Pts</span>
+</div>
+</div>
+<!-- Rank 3 (Bronze) -->
+<div class="flex flex-col items-center w-32 relative translate-y-8">
+<div class="w-16 h-16 rounded-full border-4 border-[#CD7F32] overflow-hidden mb-2 relative z-10 bg-surface">
+<img alt="Player 3" class="w-full h-full object-cover" data-alt="A stylized 3D cartoon avatar of an older farmer with a warm, wise smile. Wholesome pastel colors. Cozy, approachable aesthetic matching a modern storybook farming simulation game. High key lighting, soft tactile forms resembling painted wood or clay." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHG1mmeIMBaIfcndwefsTnd_3xlnAEfVv4rpG_clkAca9cdL0swUSoncwZf5HEkB1ZHC3O9S8-Y06su3gK3tBKUI2NkUvsnODgffv6YQ8uPttym94fNpIO6CiYJwty9bBBZxz4ZFACex1bpYXhHVdRK1W-4Fnbox7-caZoG7L85qiwL1jf4IooengOSln1fX7KqGJsTrSXJeQMqiTzx5iGgbqSCHW3-WkX8TV9QqQ5fudTG3_e7GWYk8iyv1saxfokUYldMzaA0K8p"/>
+</div>
+<div class="bg-[#ebe1d4] w-full h-20 rounded-t-xl border-t-4 border-l-4 border-r-4 border-outline flex flex-col items-center justify-start pt-xs shadow-inner relative z-0">
+<div class="font-headline-md text-headline-md font-bold text-[#8A5A44] bg-surface w-8 h-8 rounded-full flex items-center justify-center -mt-6 border-2 border-[#CD7F32]">3</div>
+<span class="font-label-md text-label-md text-on-surface mt-sm truncate w-full text-center px-1">BarnyardBob</span>
+<span class="font-caption text-caption text-on-surface-variant font-bold">15,240 Pts</span>
+</div>
+</div>
+</div>
+<!-- Ranking Table (List) -->
+<div class="flex flex-col gap-sm pb-lg">
+<!-- Rank 4 -->
+<div class="bg-surface border-2 border-outline-variant rounded-xl p-sm flex items-center gap-md card-tilted">
+<div class="font-headline-md text-headline-md font-bold text-on-surface-variant w-8 text-center">4</div>
+<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-outline-variant bg-surface-container">
+<img alt="Player 4" class="w-full h-full object-cover" data-alt="A stylized 3D cartoon avatar of a young female farmer. Warm, wholesome pastel colors. Cozy, approachable aesthetic matching a modern storybook farming simulation game. High key lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWCvEgd4r-72vLXunME43BAZhV-sC_0nepTrsd9T-gsgPITWxorH7WBVKQIGwi41QcDsJycBx_N2_rTRLS33w8ynxjeDUtVIHoxDrByx3JYWW3KqdzyJcVx7zcGlPHVS4wdQxOSfBF6ZpCkdPBBadxz-j-W0KRbsPxl7Nn6V-JlPXjKwW6TvyNT8VViu_dEX4woLn_zHhzmTeSAF7UQ5JKghAaWNw0naqWHEQ-jpmAetbH1AnWqhZK2YEzobAFwWc33OWz2_cWFmoT"/>
+</div>
+<div class="flex-1">
+<div class="font-label-md text-label-md text-on-surface font-bold text-lg">SunnySeed</div>
+<div class="font-caption text-caption text-on-surface-variant">Member since '22</div>
+</div>
+<div class="font-body-md text-body-md font-bold text-primary px-md py-xs bg-primary-container/20 rounded-full">
+                        14,890 Pts
+                    </div>
+</div>
+<!-- Rank 5 -->
+<div class="bg-surface border-2 border-outline-variant rounded-xl p-sm flex items-center gap-md card-tilted">
+<div class="font-headline-md text-headline-md font-bold text-on-surface-variant w-8 text-center">5</div>
+<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-outline-variant bg-surface-container">
+<div class="w-full h-full flex items-center justify-center bg-secondary-container text-on-secondary-container font-bold text-xl">P</div>
+</div>
+<div class="flex-1">
+<div class="font-label-md text-label-md text-on-surface font-bold text-lg">PigPenPete</div>
+<div class="font-caption text-caption text-on-surface-variant">Guild: Muddy Boots</div>
+</div>
+<div class="font-body-md text-body-md font-bold text-primary px-md py-xs bg-primary-container/20 rounded-full">
+                        12,100 Pts
+                    </div>
+</div>
+<!-- Rank 6 -->
+<div class="bg-surface border-2 border-outline-variant rounded-xl p-sm flex items-center gap-md card-tilted">
+<div class="font-headline-md text-headline-md font-bold text-on-surface-variant w-8 text-center">6</div>
+<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-outline-variant bg-surface-container">
+<div class="w-full h-full flex items-center justify-center bg-tertiary-container text-on-tertiary-container font-bold text-xl">C</div>
+</div>
+<div class="flex-1">
+<div class="font-label-md text-label-md text-on-surface font-bold text-lg">CornCob</div>
+<div class="font-caption text-caption text-on-surface-variant">Solo Player</div>
+</div>
+<div class="font-body-md text-body-md font-bold text-primary px-md py-xs bg-primary-container/20 rounded-full">
+                        11,550 Pts
+                    </div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

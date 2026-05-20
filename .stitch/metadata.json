@@ -1,0 +1,217 @@
+{
+
+  "name": "projects/16080963289281575494",
+
+  "projectId": "16080963289281575494",
+
+  "title": "Funny Farm - Mobile MMORPG",
+
+  "visibility": "PRIVATE",
+
+  "projectType": "PROJECT_DESIGN",
+
+  "origin": "STITCH",
+
+  "deviceType": "MOBILE",
+
+  "designTheme": {
+
+    "colorMode": "LIGHT",
+
+    "font": "RUBIK",
+
+    "roundness": "ROUND_EIGHT",
+
+    "customColor": "#ff8a65",
+
+    "headlineFont": "RUBIK",
+
+    "bodyFont": "NUNITO_SANS",
+
+    "labelFont": "NUNITO_SANS"
+
+  },
+
+  "screens": {
+
+    "splash": {
+
+      "id": "190118e33a1342fea84e8b650e7866ae",
+
+      "sourceScreen": "projects/16080963289281575494/screens/190118e33a1342fea84e8b650e7866ae",
+
+      "width": 844,
+
+      "height": 390,
+
+      "note": "landscape regen 2026-05-20"
+
+    },
+
+    "login": {
+
+      "id": "cce593ac690442718291910314328b5f",
+
+      "sourceScreen": "projects/16080963289281575494/screens/cce593ac690442718291910314328b5f",
+
+      "width": 844,
+
+      "height": 390
+
+    },
+
+    "register": {
+
+      "id": "1b97b007a16f42b9831f0ac30d6a1087",
+
+      "sourceScreen": "projects/16080963289281575494/screens/1b97b007a16f42b9831f0ac30d6a1087",
+
+      "width": 844,
+
+      "height": 390
+
+    },
+
+    "home": {
+
+      "id": "1baa179e181347d1938ebed18e508f56",
+
+      "sourceScreen": "projects/16080963289281575494/screens/1baa179e181347d1938ebed18e508f56",
+
+      "width": 844,
+
+      "height": 390
+
+    },
+
+    "farm": {
+
+      "id": "c559cf080b9149cebd0070f7e9fb8af1",
+
+      "sourceScreen": "projects/16080963289281575494/screens/c559cf080b9149cebd0070f7e9fb8af1",
+
+      "width": 844,
+
+      "height": 390
+
+    },
+
+    "inventory": {
+
+      "id": "70a349fb5ba841508e793bec0e2a5b46",
+
+      "sourceScreen": "projects/16080963289281575494/screens/70a349fb5ba841508e793bec0e2a5b46",
+
+      "width": 844,
+
+      "height": 390
+
+    },
+
+    "shop": {
+
+      "id": "cced914781ef4737948cf99b26de2947",
+
+      "sourceScreen": "projects/16080963289281575494/screens/cced914781ef4737948cf99b26de2947",
+
+      "width": 844,
+
+      "height": 390
+
+    },
+
+    "friends": {
+
+      "id": "9b0484fa1b7e460a94f1611fa43b98f9",
+
+      "sourceScreen": "projects/16080963289281575494/screens/9b0484fa1b7e460a94f1611fa43b98f9",
+
+      "width": 844,
+
+      "height": 390
+
+    },
+
+    "guild": {
+
+      "id": "d2f73c1ae75d49fda8e1a9c7f2536fd7",
+
+      "sourceScreen": "projects/16080963289281575494/screens/d2f73c1ae75d49fda8e1a9c7f2536fd7",
+
+      "width": 844,
+
+      "height": 390
+
+    },
+
+    "trade": {
+
+      "id": "600d795a35ed4b669ae39494973b2845",
+
+      "sourceScreen": "projects/16080963289281575494/screens/600d795a35ed4b669ae39494973b2845",
+
+      "width": 844,
+
+      "height": 390
+
+    },
+
+    "chat": {
+
+      "id": "5cf3495974574900be275c83df59a20f",
+
+      "sourceScreen": "projects/16080963289281575494/screens/5cf3495974574900be275c83df59a20f",
+
+      "width": 844,
+
+      "height": 390
+
+    },
+
+    "profile": {
+
+      "id": "338449e2f9214867b72f75030eae5142",
+
+      "sourceScreen": "projects/16080963289281575494/screens/338449e2f9214867b72f75030eae5142",
+
+      "width": 844,
+
+      "height": 390
+
+    },
+
+    "leaderboard": {
+
+      "id": "c150889768584ca4bf0e966441c41687",
+
+      "sourceScreen": "projects/16080963289281575494/screens/c150889768584ca4bf0e966441c41687",
+
+      "width": 844,
+
+      "height": 390
+
+    },
+
+    "settings": {
+
+      "id": "043ea4be63ba4fec890b0087b33e3765",
+
+      "sourceScreen": "projects/16080963289281575494/screens/043ea4be63ba4fec890b0087b33e3765",
+
+      "width": 844,
+
+      "height": 390
+
+    }
+
+  },
+
+  "metadata": {
+
+    "userRole": "OWNER"
+
+  }
+
+}
+
+

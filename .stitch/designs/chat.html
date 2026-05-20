@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>Funny Farm - Global Chat</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&amp;family=Rubik:ital,wght@0,300..900;1,300..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#ffb59e",
+                        "on-secondary-fixed": "#07200e",
+                        "on-primary-fixed-variant": "#7f2a0d",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#001f29",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#f0e7da",
+                        "surface-tint": "#9f4122",
+                        "tertiary": "#326578",
+                        "surface-container-highest": "#ebe1d4",
+                        "tertiary-fixed": "#bbe9ff",
+                        "surface-container": "#f6ece0",
+                        "surface-bright": "#fff8f2",
+                        "on-tertiary-fixed-variant": "#154d5f",
+                        "on-tertiary-container": "#074457",
+                        "primary-container": "#ff8a65",
+                        "on-primary-fixed": "#3a0b00",
+                        "tertiary-fixed-dim": "#9ccee4",
+                        "surface-container-low": "#fcf2e5",
+                        "secondary-fixed-dim": "#b1ceb2",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#353027",
+                        "surface": "#fff8f2",
+                        "surface-dim": "#e2d9cc",
+                        "on-background": "#1f1b13",
+                        "outline": "#89726b",
+                        "surface-variant": "#ebe1d4",
+                        "on-surface-variant": "#56423c",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed-variant": "#334d37",
+                        "inverse-on-surface": "#f9efe2",
+                        "outline-variant": "#ddc0b8",
+                        "primary": "#9f4122",
+                        "secondary-fixed": "#cceacd",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#ffb59e",
+                        "secondary-container": "#c9e7ca",
+                        "tertiary-container": "#80b1c7",
+                        "secondary": "#4a654e",
+                        "on-surface": "#1f1b13",
+                        "primary-fixed": "#ffdbd0",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#752305",
+                        "background": "#fff8f2",
+                        "on-secondary-container": "#4e6952"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "margin-mobile": "16px",
+                        "xl": "80px",
+                        "base": "8px",
+                        "lg": "48px",
+                        "sm": "12px",
+                        "md": "24px",
+                        "margin-desktop": "32px",
+                        "xs": "4px",
+                        "gutter": "16px"
+                    },
+                    fontFamily: {
+                        "headline-md": ["Rubik"],
+                        "body-md": ["Nunito Sans"],
+                        "label-md": ["Nunito Sans"],
+                        "headline-lg": ["Rubik"],
+                        "body-lg": ["Nunito Sans"],
+                        "headline-lg-mobile": ["Rubik"],
+                        "headline-xl": ["Rubik"],
+                        "caption": ["Nunito Sans"]
+                    },
+                    fontSize: {
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "headline-xl": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "caption": ["12px", { "lineHeight": "1.4", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Custom scrollbar for chat */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: #ddc0b8; /* outline-variant */
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background h-[390px] w-[844px] overflow-hidden flex font-body-md relative selection:bg-primary-container selection:text-on-primary-container">
+<!-- NavigationDrawer (JSON Component) -->
+<nav class="fixed left-0 top-0 h-full z-40 flex flex-col py-md bg-surface-container dark:bg-surface-container-high docked left-0 h-full w-64 rounded-r-xl border-r-2 border-outline-variant dark:border-outline shadow-md dark:shadow-none w-[80px] shrink-0 items-center overflow-y-auto">
+<!-- Header / Avatar Area -->
+<div class="flex flex-col items-center mb-6 w-full px-2">
+<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-outline-variant shadow-sm mb-2 shrink-0">
+<img alt="Player Character" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfzS02cXHtsZJtZKYbx7N5fP1mqCp-OJ8pCnVMSloHto_639njaPGAlO78HCb1Q5S6u8pbCsL17dVLxI5GKwQeb0k-PBJtMWAZvp9GqlfgPIkGO0zW8_gv-xkyhQx-O5jmuZl6Bjk48drpH7HwWU-3iTwTWK7mu4nfa355HEOIHRvKk9sJ8OW6AkGsHrOQHjdtPq737jmL4P93ZoEQstJhEi9pf-el3KEySz75RF0cmPZLac52id_47c4BYlbnZhH6fp7sLIM609Ge"/>
+</div>
+<!-- Hidden on ultra narrow mobile rail, but present in DOM per JSON -->
+<div class="hidden flex-col items-center text-center">
+<span class="font-headline-md text-headline-md text-primary">Farmer Joe</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Lv. 12 Harvester</span>
+<span class="font-caption text-caption text-on-surface-variant">Rank: Sprout</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex flex-col w-full px-2 gap-y-2 flex-grow">
+<!-- Home (Inactive) -->
+<button class="flex flex-col items-center justify-center p-2 text-on-surface-variant hover:bg-surface-variant rounded-lg mx-2 my-1 hover:scale-105 transition-transform duration-150 group">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors" data-icon="home">home</span>
+<span class="font-label-md text-[10px] mt-1 group-hover:text-primary transition-colors">Home</span>
+</button>
+<!-- Farm (Inactive) -->
+<button class="flex flex-col items-center justify-center p-2 text-on-surface-variant hover:bg-surface-variant rounded-lg mx-2 my-1 hover:scale-105 transition-transform duration-150 group">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors" data-icon="agriculture">agriculture</span>
+<span class="font-label-md text-[10px] mt-1 group-hover:text-primary transition-colors">Farm</span>
+</button>
+<!-- Shop (Inactive) -->
+<button class="flex flex-col items-center justify-center p-2 text-on-surface-variant hover:bg-surface-variant rounded-lg mx-2 my-1 hover:scale-105 transition-transform duration-150 group">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors" data-icon="storefront">storefront</span>
+<span class="font-label-md text-[10px] mt-1 group-hover:text-primary transition-colors">Shop</span>
+</button>
+<!-- Social (Active) -->
+<button class="flex flex-col items-center justify-center p-2 bg-secondary-container text-on-secondary-container border-b-4 border-secondary font-bold rounded-lg mx-2 my-1 scale-95 duration-75 relative">
+<span class="material-symbols-outlined text-2xl" data-icon="group" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-label-md text-[10px] mt-1">Social</span>
+<!-- Notification Dot -->
+<div class="absolute top-1 right-1 w-2.5 h-2.5 bg-error rounded-full border-2 border-surface-container"></div>
+</button>
+<!-- Quests (Inactive) -->
+<button class="flex flex-col items-center justify-center p-2 text-on-surface-variant hover:bg-surface-variant rounded-lg mx-2 my-1 hover:scale-105 transition-transform duration-150 group">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors" data-icon="assignment">assignment</span>
+<span class="font-label-md text-[10px] mt-1 group-hover:text-primary transition-colors">Quests</span>
+</button>
+</div>
+<!-- Settings (Bonus item at bottom) -->
+<div class="mt-auto mb-2 w-full px-2">
+<button class="flex flex-col w-full items-center justify-center p-2 text-on-surface-variant hover:bg-surface-variant rounded-lg mx-2 my-1 hover:scale-105 transition-transform duration-150 group">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors" data-icon="settings">settings</span>
+</button>
+</div>
+</nav>
+<!-- Main Content Area (Offset by Nav Drawer width) -->
+<main class="flex-1 flex flex-col pl-[80px] h-full w-full relative">
+<!-- TopAppBar (JSON Component but simplified for mobile landscape HUD) -->
+<header class="fixed top-0 left-[80px] right-0 z-50 flex justify-between items-center px-margin-mobile h-12 bg-surface/90 backdrop-blur-sm border-b-2 border-outline-variant flat no shadows">
+<div class="flex items-center gap-2">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary tracking-tight text-xl">Funny Farm</h1>
+</div>
+<!-- Trailing Action: HUD Stats -->
+<div class="flex items-center gap-3 font-label-md text-label-md text-on-surface bg-surface-container-high px-3 py-1.5 rounded-full border border-outline-variant/50 shadow-sm">
+<div class="flex items-center gap-1">
+<span class="font-bold">1,250</span>
+<span class="text-lg leading-none">🪙</span>
+</div>
+<div class="w-px h-4 bg-outline-variant"></div>
+<div class="flex items-center gap-1">
+<span class="font-bold text-tertiary">50</span>
+<span class="text-lg leading-none">💎</span>
+</div>
+<div class="w-px h-4 bg-outline-variant"></div>
+<div class="flex items-center gap-1">
+<span class="font-bold text-primary">85/100</span>
+<span class="text-lg leading-none">⚡</span>
+</div>
+</div>
+</header>
+<!-- Main Layout Split -->
+<div class="flex-1 flex mt-12 h-[calc(100%-48px)] p-2 gap-3">
+<!-- Left Side: Chat Window (~40% on landscape to be usable) -->
+<section class="w-[45%] flex flex-col bg-surface-container rounded-xl border-2 border-outline-variant/60 shadow-sm overflow-hidden flex-shrink-0 relative">
+<!-- Chat Tabs -->
+<div class="flex bg-surface-container-high p-1 gap-1 shrink-0 border-b border-outline-variant/30">
+<button class="flex-1 py-1.5 px-2 bg-surface text-primary-container font-label-md text-label-md rounded-md shadow-sm border-b-2 border-primary transition-all flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">public</span>
+                        Global
+                    </button>
+<button class="flex-1 py-1.5 px-2 text-on-surface-variant font-label-md text-label-md rounded-md hover:bg-surface-variant/50 transition-all flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[16px]">shield</span>
+                        Guild
+                    </button>
+<button class="flex-1 py-1.5 px-2 text-on-surface-variant font-label-md text-label-md rounded-md hover:bg-surface-variant/50 transition-all flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[16px]">storefront</span>
+                        Trade
+                    </button>
+</div>
+<!-- Chat Messages Area -->
+<div class="flex-1 overflow-y-auto p-3 flex flex-col gap-3 scroll-smooth" id="chat-messages">
+<!-- System Message -->
+<div class="flex justify-center my-1">
+<span class="font-caption text-[10px] bg-surface-variant px-2 py-0.5 rounded-full text-on-surface-variant">Welcome to Global Chat, Farmer! Keep it cozy.</span>
+</div>
+<!-- Message 1 -->
+<div class="flex gap-2 items-start group">
+<img alt="Avatar" class="w-7 h-7 rounded-full border border-outline-variant shrink-0 mt-0.5 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2n6ceUnGTxzkeUrtOeT_rOZBhEi5enufE0UMNhVefJzB2xEjANw4TC48Lb5qUI-8GOER2wVVEnPe0UQj8UPjQZL22kwZRlMQTsWBz6EgZaHDUCCZRyX_A1DiYXEaCdmX3hobKepRdqxXz4ZqX3SYv4D-ybsCYb6uwNJJgU4c97O5D8hlwiX_I_v5LMaSUrpY0Wb_Ve1nmPYjriTGzZQOhU_ef13UoDg0JxWRqTFkVPuqiUURXRlaOMO-U1OcjRRroMse7G7LdW9G_"/>
+<div class="flex flex-col min-w-0">
+<div class="flex items-baseline gap-1.5">
+<span class="font-label-md text-label-md text-primary truncate">FarmerJen</span>
+<span class="font-caption text-[10px] text-on-surface-variant/70 shrink-0">2m ago</span>
+</div>
+<div class="font-body-md text-sm text-on-surface bg-surface px-2.5 py-1.5 rounded-lg rounded-tl-none border border-outline-variant/30 shadow-[0_1px_2px_rgba(0,0,0,0.02)] leading-snug">
+                                Anyone want to trade some Golden Corn? 🌽
+                            </div>
+</div>
+</div>
+<!-- Message 2 -->
+<div class="flex gap-2 items-start group">
+<img alt="Avatar" class="w-7 h-7 rounded-full border border-outline-variant shrink-0 mt-0.5 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBz-e9RENzXmSRqWaalG-90fBZ0K43KADGGEcgeYHpu6uCe3oN4IZ1p2PAu960TPT2WomuWX3RMGdKRrF8SXUNGvrNoobTO2uKV3RWstGaBsgJ0mH4-hA9bOakRRnkbqOWdEjadgCKeOxhDk1shyhZs-3HQVZW1XNQnlvhQpNG8vwbXP7GndkxLQ1dJRC72Rg2njeHUYWJkuHC9Qqi4p5e9vuR5ULxqrwjAvtvz1aETvKIBFd-ROWHbjj6P-Bb5t7-QOezyvtCY8bwt"/>
+<div class="flex flex-col min-w-0">
+<div class="flex items-baseline gap-1.5">
+<span class="font-label-md text-label-md text-secondary truncate">SproutKing</span>
+<span class="font-caption text-[10px] text-on-surface-variant/70 shrink-0">1m ago</span>
+</div>
+<div class="font-body-md text-sm text-on-surface bg-surface px-2.5 py-1.5 rounded-lg rounded-tl-none border border-outline-variant/30 shadow-[0_1px_2px_rgba(0,0,0,0.02)] leading-snug">
+                                I have 10 stacks! Looking for Moonberries.
+                            </div>
+</div>
+</div>
+<!-- Message 3 (Current Player) -->
+<div class="flex gap-2 items-start flex-row-reverse group mt-1">
+<img alt="Player Character" class="w-7 h-7 rounded-full border border-primary shrink-0 mt-0.5 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQBfvsimBLxKsaYBNB6UWDZ7vv0cRsA4TqouduwQ6zumAFIZyMjN5_bhcyew6d9Ul_Bm0hsmdO8YUDwlrKFaODL8VZcz77BpZNNbZKJpDQuwO93nJNM3r99YY28fY6hAO8YclDCSXLDInGhzJNDiwokmiK9fQI_Vp80GFKj3__7yx7jTpXbUrPVKqjCJP5Etpzxj2jchZLJjL4rREdcWLq2dAFw2xCfXm76yON9Mp0_kLjVvQakt9pDNT2ZPUMYQr1MD2BwgYooVoh"/>
+<div class="flex flex-col min-w-0 items-end">
+<div class="flex items-baseline gap-1.5 flex-row-reverse">
+<span class="font-label-md text-label-md text-on-surface truncate">Farmer Joe</span>
+<span class="font-caption text-[10px] text-on-surface-variant/70 shrink-0">Just now</span>
+</div>
+<div class="font-body-md text-sm text-on-primary-container bg-primary-container/30 px-2.5 py-1.5 rounded-lg rounded-tr-none border border-primary-container/50 shadow-[0_1px_2px_rgba(0,0,0,0.02)] leading-snug text-right">
+                                Can I join the trade? I got berries!
+                            </div>
+</div>
+</div>
+<!-- Spacer for scroll -->
+<div class="h-2 shrink-0"></div>
+</div>
+<!-- Chat Input Area -->
+<div class="p-2 bg-surface border-t border-outline-variant/30 shrink-0">
+<form class="flex gap-2 items-end" onsubmit="event.preventDefault();">
+<div class="relative flex-1">
+<input class="w-full bg-surface-container-low border border-outline-variant/80 text-on-surface font-body-md text-sm rounded-lg pl-3 pr-8 py-2 focus:ring-2 focus:ring-primary focus:border-primary focus:outline-none transition-shadow shadow-inner placeholder:text-on-surface-variant/50" placeholder="Say something cozy..." type="text"/>
+<button class="absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary transition-colors p-1" type="button">
+<span class="material-symbols-outlined text-[20px]">mood</span>
+</button>
+</div>
+<button class="bg-primary text-on-primary p-2 rounded-lg shadow-sm border-b-4 border-primary-container hover:translate-y-[2px] hover:border-b-2 active:translate-y-[4px] active:border-b-0 transition-all flex items-center justify-center h-10 w-10 shrink-0" type="submit">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</form>
+</div>
+</section>
+<!-- Right Side: Farm Peek (~55%) -->
+<section class="flex-1 rounded-xl border-2 border-outline-variant overflow-hidden relative shadow-sm group">
+<!-- Atmospheric background image -->
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-[10s] ease-linear group-hover:scale-105" data-alt="A soft-focus, stylized illustration of a peaceful farm meadow during golden hour. Rolling green hills covered in soft grass gently slope upwards, dotted with small, whimsical wildflowers. In the midground, a charming, slightly crooked white wooden picket fence borders a path. The lighting is warm, hazy, and golden, creating a cozy, relaxing atmosphere typical of a wholesome cartoon farming simulation game. The colors are dominated by warm greens, creamy yellows, and soft earth tones, perfectly aligning with a light-mode, storybook aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCvKn79V0yQZl3ur4E7uiIq-tDpq3-iFQvr2JN_U-sMf1tLs7DgpD48uw0JfPLBDIO3vNO6b3aZTGtT2GdJqkHcfgofYz10tz8iVTTYCn2xp97f89wM8VyzOLgsKda6BoHw-WX5N5JTuiS-nJMpIIW7FTuM22snva7il5UsmLU6lvxZZIlw5IpqT1KkzS8qiIEI0lUBfFXQVvc7eY1t1FgvtVE6hur2BvoWjVxk366u_L33HAX1VlMpXSn-LGFwHcuNinyXBsqPstow');">
+</div>
+<!-- Overlay gradient to ensure text readability if added later, and to soften the image -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-highest/80 via-transparent to-surface-container-highest/20 mix-blend-multiply"></div>
+<div class="absolute inset-0 bg-surface/10 backdrop-blur-[2px]"></div>
+<!-- Floating Interactive Elements over Farm Peek -->
+<div class="absolute top-4 right-4 flex flex-col gap-2">
+<button class="bg-surface/90 backdrop-blur-sm border-2 border-outline-variant p-2 rounded-full shadow-sm hover:scale-105 hover:border-primary transition-all text-on-surface-variant">
+<span class="material-symbols-outlined">mail</span>
+</button>
+<button class="bg-surface/90 backdrop-blur-sm border-2 border-outline-variant p-2 rounded-full shadow-sm hover:scale-105 hover:border-primary transition-all text-on-surface-variant">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+<!-- Bottom Banner -->
+<div class="absolute bottom-4 left-4 right-4 bg-surface/90 backdrop-blur-md border border-outline-variant p-3 rounded-lg shadow-sm flex items-center justify-between">
+<div>
+<h3 class="font-headline-md text-sm text-primary">Current Event</h3>
+<p class="font-body-md text-xs text-on-surface-variant">Harvest Moon Festival ends in 2d 4h</p>
+</div>
+<button class="bg-secondary text-on-secondary px-3 py-1.5 rounded-lg font-label-md text-xs border-b-2 border-on-secondary-container hover:translate-y-px hover:border-b transition-all">
+                        View
+                    </button>
+</div>
+</section>
+</div>
+</main>
+<script>
+        // Simple script to keep chat scrolled to bottom on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const chatBox = document.getElementById('chat-messages');
+            if(chatBox) {
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }
+        });
+    </script>
+</body></html>
